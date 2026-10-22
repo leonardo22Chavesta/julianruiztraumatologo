@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import { site, media, faqs } from '../data/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Physician',
+      name: 'Dr. Julián Ruiz',
+      description: site.description,
+      medicalSpecialty: ['Orthopedic', 'PediatricOrthopedics', 'SportsMedicine'],
+      telephone: '+51987597202',
+      url: 'https://julianruiztraumatologo.com/',
+      image: `https://julianruiztraumatologo.com${media.logo}`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Av. Brasil 2730',
+        addressLocality: 'Pueblo Libre',
+        addressRegion: 'Lima',
+        postalCode: '07001',
+        addressCountry: 'PE',
+      },
+      aggregateRating: { '@type': 'AggregateRating', ratingValue: '5', reviewCount: '357' },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://julianruiztraumatologo.com/" />
+    <link rel="icon" href={media.favicon} />
+    <link rel="apple-touch-icon" href={media.favicon} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:image" content={`https://julianruiztraumatologo.com${media.doctorEllis}`} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline define:vars={{ gtmId: site.gtmId }}>
+      document.documentElement.classList.remove('no-js');
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', gtmId);
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${site.gtmId}`}
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"></iframe>
+    </noscript>
+
+    <slot />
+
+    <script>
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // Evento de conversión para GTM en cada clic a WhatsApp
+      document.addEventListener('click', (e) => {
+        const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-cta]');
+        if (!link) return;
+        const w = window as unknown as { dataLayer?: unknown[] };
+        (w.dataLayer ||= []).push({ event: 'cta_whatsapp', cta_location: link.dataset.cta });
+      });
+    </script>
+  </body>
+</html>

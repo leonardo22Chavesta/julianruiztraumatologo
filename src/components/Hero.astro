@@ -1,0 +1,328 @@
+---
+import CtaButton from './CtaButton.astro';
+import Stars from './Stars.astro';
+import { media, heroChecks } from '../data/site';
+---
+
+<section class="hero" id="inicio">
+  <div class="hero__bg" aria-hidden="true"></div>
+
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1 class="hero__title">
+        <span class="hero__eyebrow" data-reveal>
+          Traumatólogo en Lima
+        </span>
+        <span class="hero__headline" data-reveal style="--delay:80ms">
+          Entra con dolor y sal sabiendo <em class="accent">exactamente qué hacer</em> para recuperarte.
+        </span>
+      </h1>
+
+      <p class="hero__lead" data-reveal style="--delay:160ms">
+        Con las técnicas más avanzadas, te ofrecemos un diagnóstico preciso y un plan claro para que vuelvas a moverte,
+        a entrenar y a vivir sin limitaciones.
+      </p>
+    </div>
+
+    <div class="hero__video" data-reveal style="--delay:200ms">
+      <div class="vsl">
+        <div class="vsl__frame">
+          <video
+            src={`${media.vsl}#t=0.1`}
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="metadata"
+            controlslist="nodownload"
+            aria-label="Video de presentación del Dr. Julián Ruiz"></video>
+        </div>
+
+        <div class="vsl__badge" aria-hidden="true">
+          <img src={media.google} alt="" width="28" height="28" />
+          <div>
+            <Stars size={13} />
+            <span><strong>5/5</strong> · +357 reviews</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__actions" data-reveal style="--delay:260ms">
+      <div class="hero__cta">
+        <CtaButton location="hero" />
+        <div class="hero__rating">
+          <img src={media.google} alt="Google" width="28" height="28" />
+          <div>
+            <Stars size={15} />
+            <span><strong>+357 reviews</strong> · 5/5</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="hero__checks">
+        {
+          heroChecks.map((item) => (
+            <li>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+    padding: clamp(150px, 14vw, 196px) 0 clamp(80px, 9vw, 120px);
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(45% 55% at 85% 40%, rgba(154, 107, 67, 0.08), transparent 70%),
+      var(--white);
+  }
+
+  /* Escritorio: texto a la izquierda, video a la derecha */
+  .hero__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      'copy video'
+      'actions video';
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(40px, 4.5vw, 64px);
+    align-items: start;
+  }
+
+  .hero__copy {
+    grid-area: copy;
+  }
+
+  .hero__video {
+    grid-area: video;
+    align-self: center;
+    margin-right: -12px;
+  }
+
+  .hero__actions {
+    grid-area: actions;
+  }
+
+  .hero__title {
+    display: grid;
+    justify-items: start;
+    gap: 22px;
+  }
+
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  .hero__headline {
+    display: block;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .hero__headline .accent {
+    color: var(--brand);
+  }
+
+  .hero__lead {
+    max-width: 520px;
+    margin-top: 22px;
+    font-size: clamp(17px, 1.5vw, 19px);
+    color: var(--muted);
+  }
+
+  /* VSL */
+  .vsl {
+    position: relative;
+  }
+
+  .vsl::before {
+    content: '';
+    position: absolute;
+    inset: 18px 18px -18px -18px;
+    background: var(--brand-deep);
+    z-index: 0;
+  }
+
+  .vsl__frame {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 30px 70px -30px rgba(26, 26, 26, 0.45);
+  }
+
+  .vsl video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .vsl__badge {
+    position: absolute;
+    z-index: 2;
+    right: -14px;
+    top: -22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .vsl__badge img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  .vsl__badge strong {
+    color: var(--ink);
+  }
+
+  .vsl__badge > div {
+    display: grid;
+  }
+
+  /* CTA */
+  .hero__actions {
+    margin-top: clamp(32px, 4vw, 40px);
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px 28px;
+  }
+
+  .hero__rating {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .hero__rating > img {
+    width: 42px;
+    height: 42px;
+    padding: 7px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1px solid var(--line);
+    object-fit: contain;
+  }
+
+  .hero__rating strong {
+    color: var(--ink);
+  }
+
+  .hero__checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .hero__checks li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero__checks svg {
+    width: 20px;
+    height: 20px;
+    padding: 3px;
+    border-radius: 50%;
+    color: var(--white);
+    background: var(--brand);
+  }
+
+  /* El badge del video solo en escritorio (en móvil ya está junto al CTA) */
+  @media (min-width: 961px) {
+    .hero__rating {
+      display: none;
+    }
+  }
+
+  /* Tablet / móvil: título → video → CTA */
+  @media (max-width: 960px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'copy'
+        'video'
+        'actions';
+      grid-template-rows: auto;
+      text-align: center;
+    }
+    .hero__title {
+      justify-items: center;
+    }
+    .hero__lead {
+      margin-inline: auto;
+    }
+    .hero__video {
+      margin-top: clamp(36px, 6vw, 48px);
+      max-width: 720px;
+      width: 100%;
+      justify-self: center;
+    }
+    .vsl__badge {
+      display: none;
+    }
+    .vsl::before {
+      inset: 10px 10px -10px -10px;
+    }
+    .hero__cta,
+    .hero__checks {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 560px) {
+
+    .hero__checks {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>

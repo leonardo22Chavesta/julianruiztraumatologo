@@ -1,0 +1,181 @@
+---
+import CtaButton from './CtaButton.astro';
+import { media } from '../data/site';
+---
+
+<section class="section section--soft doctor" id="doctor">
+  <div class="container doctor__grid">
+    <div class="doctor__media" data-reveal>
+      <div class="doctor__photo">
+        <img
+          src={media.doctorEllis}
+          alt="El Dr. Julián Ruiz junto al Dr. Henry B. Ellis en un congreso internacional de ortopedia"
+          width="483"
+          height="800"
+          loading="lazy"
+        />
+        <span class="doctor__tag">Dr. Julián Ruiz & Dr. Henry B. Ellis</span>
+      </div>
+      <figure class="doctor__cert">
+        <img
+          src={media.otaCertificate}
+          alt="Certificado de miembro clínico internacional de la Orthopaedic Trauma Association"
+          width="500"
+          height="386"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+
+    <div class="doctor__copy">
+      <span class="eyebrow" data-reveal>Dr. Julián Ruiz | Traumatólogo Internacional</span>
+      <h2 class="section-title" data-reveal style="--delay:60ms">
+        La misión es recuperar <em class="accent">tu movilidad</em>
+      </h2>
+      <p class="doctor__text" data-reveal style="--delay:120ms">
+        <strong>Miembro</strong> y profesor de la <strong>Orthopedic Trauma Association de Estados Unidos.</strong>
+        Trabaja de cerca con referentes internacionales como el <strong>Dr. Henry B. Ellis,</strong> uno de los
+        especialistas en ortopedia más reconocidos del mundo, con un solo objetivo
+      </p>
+
+      <blockquote class="doctor__quote" data-reveal style="--delay:180ms">
+        <span>Mi único objetivo:</span>
+        Que salgas con total claridad y un plan real para tu recuperación.
+      </blockquote>
+
+      <div data-reveal style="--delay:240ms">
+        <CtaButton location="doctor" />
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<style>
+  .doctor__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(48px, 8vw, 110px);
+    align-items: center;
+  }
+
+  .doctor__media {
+    position: relative;
+    padding: 0 12% 14% 0;
+  }
+
+  .doctor__photo {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Bloque verde desplazado detrás de la foto (estilo referencia) */
+  .doctor__photo::before {
+    content: '';
+    position: absolute;
+    inset: 16px 16px -16px -16px;
+    z-index: -1;
+    background: var(--brand-deep);
+  }
+
+  .doctor__photo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+  .doctor__tag {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    z-index: 1;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    font-weight: 700;
+    color: var(--white);
+    background: rgba(26, 26, 26, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .doctor__cert {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 58%;
+    margin: 0;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+    z-index: 2;
+    transform: rotate(3deg);
+    transition: transform 0.6s var(--ease);
+  }
+
+  .doctor__media:hover .doctor__cert {
+    transform: rotate(0deg) scale(1.03);
+  }
+
+  .doctor__cert img {
+    width: 100%;
+    border-radius: 4px;
+  }
+
+  .doctor__copy {
+    display: grid;
+    gap: 26px;
+    justify-items: start;
+  }
+
+  .doctor__text {
+    font-size: clamp(17px, 1.6vw, 19px);
+    color: var(--muted);
+  }
+
+  .doctor__text strong {
+    color: var(--ink);
+  }
+
+  .doctor__quote {
+    margin: 0;
+    padding: 26px 30px;
+    border-left: 3px solid var(--brand);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.3;
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .doctor__quote span {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  @media (max-width: 960px) {
+    .doctor__grid {
+      grid-template-columns: 1fr;
+    }
+    .doctor__media {
+      max-width: 520px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .doctor__quote {
+      padding: 22px;
+    }
+  }
+</style>

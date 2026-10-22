@@ -1,0 +1,245 @@
+---
+import { site, media, heroChecks } from '../data/site';
+
+const waPath =
+  'M12.05 21.5a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.19 4.23-9.41 9.43-9.41a9.36 9.36 0 0 1 9.41 9.42c0 5.19-4.23 9.41-9.42 9.41m8.02-17.43A11.27 11.27 0 0 0 12.05.75C5.8.75.71 5.84.71 12.09c0 2 .52 3.95 1.52 5.66L.62 23.62l6.01-1.58a11.3 11.3 0 0 0 5.42 1.38c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.33-8.02M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35';
+---
+
+<header class="header" data-header>
+  <a class="topbar" href={site.whatsapp} target="_blank" rel="noopener" data-cta="topbar">
+    {heroChecks.map((item) => <span>{item.replace(/\.$/, '')}</span>)}
+  </a>
+
+  <div class="bar">
+    <div class="container header__inner">
+      <a href="#inicio" class="header__logo" aria-label="Dr. Julián Ruiz – Inicio">
+        <img
+          src={media.logo}
+          alt="Dr. Julián Ruiz Anicama – Traumatólogo infantil, adulto, artroscopía y deporte"
+          width="820"
+          height="300"
+        />
+      </a>
+
+      <div class="header__actions">
+        <a class="header__phone" href={site.phoneHref}>
+          <span class="header__dot" aria-hidden="true"></span>
+          <span>
+            <small>Emergencias 24hrs</small>
+            {site.phone}
+          </span>
+        </a>
+        <a class="header__cta" href={site.whatsappHeader} target="_blank" rel="noopener" data-cta="header">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={waPath}></path></svg>
+          <span class="header__cta-long">{site.cta}</span>
+          <span class="header__cta-short">Agendar</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+  }
+
+  /* Franja verde superior, como en la referencia */
+  .topbar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--white);
+    background: var(--brand);
+    transition: background 0.3s var(--ease);
+  }
+
+  .topbar:hover {
+    background: var(--brand-dark);
+  }
+
+  .topbar span + span::before {
+    content: '·';
+    margin-right: 28px;
+    opacity: 0.7;
+  }
+
+  .bar {
+    background: var(--white);
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color 0.4s var(--ease),
+      box-shadow 0.4s var(--ease);
+  }
+
+  .is-scrolled .bar {
+    border-color: var(--line);
+    box-shadow: 0 10px 30px -20px rgba(26, 26, 26, 0.25);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 88px;
+    transition: min-height 0.4s var(--ease);
+  }
+
+  .is-scrolled .header__inner {
+    min-height: 72px;
+  }
+
+  .header__logo {
+    display: block;
+    margin-left: -14px;
+  }
+
+  .header__logo img {
+    height: 80px;
+    width: auto;
+    /* El logo original es blanco: lo pasamos a negro para fondo claro */
+    filter: brightness(0) opacity(0.88);
+    transition: height 0.4s var(--ease);
+  }
+
+  .is-scrolled .header__logo img {
+    height: 66px;
+  }
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .header__phone {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  .header__phone small {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  .header__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 0 0 rgba(154, 107, 67, 0.6);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    70% {
+      box-shadow: 0 0 0 10px rgba(154, 107, 67, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(154, 107, 67, 0);
+    }
+  }
+
+  .header__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--white);
+    background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+    transition:
+      transform 0.3s var(--ease),
+      filter 0.3s var(--ease);
+  }
+
+  .header__cta:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+
+  .header__cta svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .header__cta-short {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .header__phone {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .topbar {
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      gap: 2px 14px;
+    }
+    .topbar span + span::before {
+      margin-right: 14px;
+    }
+    .topbar span:nth-child(2) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .header__inner {
+      min-height: 70px;
+    }
+    .is-scrolled .header__inner {
+      min-height: 62px;
+    }
+    .header__logo img {
+      height: 62px;
+    }
+    .is-scrolled .header__logo img {
+      height: 54px;
+    }
+    .header__cta-long {
+      display: none;
+    }
+    .header__cta-short {
+      display: inline;
+    }
+  }
+</style>

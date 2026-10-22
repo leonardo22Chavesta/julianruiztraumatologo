@@ -1,0 +1,213 @@
+---
+import CtaButton from './CtaButton.astro';
+import { services, specialties, media } from '../data/site';
+
+const icons: Record<(typeof services)[number]['icon'], string> = {
+  child:
+    '<circle cx="12" cy="5" r="2.5"/><path d="M12 8v6m0 0-3 6m3-6 3 6M7 11l5-2 5 2"/>',
+  heart:
+    '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/><path d="M8.5 11h2l1-2 1.5 4 1-2h1.5"/>',
+  run: '<circle cx="15" cy="4.5" r="2"/><path d="m6 21 3.5-6 3 2.5V22M9.5 15 11 9l4 1.5 2 3.5h3M11 9 7 10.5 5.5 14"/>',
+  bone: '<path d="M8.5 15.5 15.5 8.5M7 13a2.5 2.5 0 1 0-2.5 3.5A2.5 2.5 0 1 0 8 19.5L11 16.5M17 11a2.5 2.5 0 1 0 2.5-3.5A2.5 2.5 0 1 0 16 4.5L13 7.5"/>',
+  senior:
+    '<circle cx="11" cy="4.5" r="2"/><path d="M11 7.5v6l-3 7.5M11 13.5l3 7.5M8 10l3-1.5 3 2.5 2 1M17 12v9"/>',
+  scope: '<circle cx="9" cy="9" r="5"/><path d="m13 13 7 7M9 6.5v5M6.5 9h5"/>',
+};
+---
+
+<section class="section section--soft services">
+  <div class="container">
+    <div class="section-head section-head--center" data-reveal>
+      <span class="eyebrow">Nuestros Servicios</span>
+      <h2 class="section-title">Atendemos a quienes <em class="accent">más lo necesitan</em></h2>
+    </div>
+
+    <ul class="services__grid">
+      {
+        services.map((s, i) => (
+          <li class="service" data-reveal style={`--delay:${(i % 3) * 90}ms`}>
+            <span class="service__icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={icons[s.icon]}
+              />
+            </span>
+            <h3>{s.title}</h3>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="spec" data-reveal>
+      <div class="spec__media">
+        <img src={media.surgery} alt="El Dr. Julián Ruiz durante una cirugía artroscópica" width="600" height="449" loading="lazy" />
+      </div>
+
+      <div class="spec__copy">
+        <span class="eyebrow">Traumatología deportiva e infantil</span>
+        <h3 class="spec__title">Técnicas innovadoras con <em class="accent">resultados comprobados</em></h3>
+        <p class="spec__text">
+          Mi objetivo es lograr tu recuperación utilizando técnicas mínimamente invasivas que están a la vanguardia de
+          la medicina deportiva.
+        </p>
+
+        <p class="spec__label">Médico Traumatólogo Especializado en:</p>
+        <ul class="spec__list">
+          {specialties.map((s) => <li>{s}</li>)}
+        </ul>
+
+        <CtaButton location="especialidades" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .service {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 26px;
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1px solid transparent;
+    transition:
+      transform 0.4s var(--ease),
+      box-shadow 0.4s var(--ease),
+      border-color 0.4s var(--ease);
+  }
+
+  .service:hover {
+    transform: translateY(-4px);
+    border-color: rgba(154, 107, 67, 0.45);
+    box-shadow: var(--shadow);
+  }
+
+  .service__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    color: var(--brand);
+    background: rgba(154, 107, 67, 0.1);
+    transition: transform 0.4s var(--ease);
+  }
+
+  .service:hover .service__icon {
+    transform: rotate(-6deg) scale(1.05);
+  }
+
+  .service__icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .service h3 {
+    font-size: 20px;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  /* Especialidades */
+  .spec {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: clamp(56px, 8vw, 96px);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    color: var(--white);
+    background: var(--ink);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .spec__media img {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+  }
+
+  .spec__copy {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+    align-content: center;
+    padding: clamp(32px, 5vw, 64px);
+  }
+
+  .spec__title {
+    font-size: clamp(30px, 3.6vw, 44px);
+  }
+
+  .spec__text {
+    color: var(--muted-on-dark);
+  }
+
+  .spec__label {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand-2);
+  }
+
+  .spec__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spec__list li {
+    padding: 9px 16px;
+    border: 1px solid var(--line-dark);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  @media (max-width: 960px) {
+    .services__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .spec {
+      grid-template-columns: 1fr;
+    }
+    .spec__media img {
+      aspect-ratio: 16 / 10;
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .spec__copy {
+      padding: 28px 20px;
+    }
+    .services__grid {
+      grid-template-columns: 1fr;
+    }
+    .service {
+      padding: 20px;
+    }
+  }
+</style>

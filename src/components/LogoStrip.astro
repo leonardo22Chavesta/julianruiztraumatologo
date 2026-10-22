@@ -1,0 +1,85 @@
+---
+import { associations } from '../data/site';
+---
+
+<section class="logos" aria-label="Asociaciones que avalan al Dr. Julián Ruiz">
+  <div class="container">
+    <div class="logos__head" data-reveal>
+      <p class="logos__title">Reconocido en E.E.U.U y Latinoamérica</p>
+      <p class="logos__sub">Avalado por las Principales Asociaciones de Ortopedia</p>
+    </div>
+    <ul class="logos__list" data-reveal style="--delay:100ms">
+      {
+        associations.map((a) => (
+          <li>
+            <img src={a.src} alt={a.alt} width="250" height="150" loading="lazy" />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .logos {
+    padding-block: clamp(40px, 5vw, 56px);
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logos__head {
+    text-align: center;
+  }
+
+  .logos__title {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  .logos__sub {
+    margin-top: 4px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .logos__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    gap: 24px clamp(24px, 5vw, 64px);
+    max-width: 960px;
+    margin: 28px auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .logos__list li {
+    display: grid;
+    place-items: center;
+  }
+
+  .logos__list img {
+    max-height: 84px;
+    width: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .logos__list li:hover img {
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 640px) {
+    .logos__list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .logos__list img {
+      max-height: 70px;
+    }
+  }
+</style>

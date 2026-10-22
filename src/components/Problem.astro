@@ -1,0 +1,137 @@
+---
+import { painPoints } from '../data/site';
+---
+
+<section class="section problem">
+  <div class="container problem__grid">
+    <div class="problem__copy" data-reveal>
+      <span class="eyebrow">Servicios de traumatología</span>
+      <h2 class="section-title">Muchos pacientes ya probaron varios tratamientos <em class="accent">sin éxito.</em></h2>
+      <p class="problem__lead">
+        Vienen para un segundo diagnóstico.<br />
+        <strong>Y aquí es donde termina el ciclo.</strong>
+      </p>
+    </div>
+
+    <div class="problem__list">
+      {
+        painPoints.map((text, i) => (
+          <div class="problem__item" data-reveal style={`--delay:${i * 90}ms`}>
+            <span class="problem__num">0{i + 1}</span>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+      <a class="problem__more" href="#doctor" data-reveal style="--delay:380ms">
+        sigue leyendo
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .problem {
+    padding-top: calc(var(--section-y) * 0.9);
+  }
+
+  .problem__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 7vw, 96px);
+    align-items: start;
+  }
+
+  .problem__copy {
+    display: grid;
+    gap: 22px;
+    position: sticky;
+    top: 120px;
+  }
+
+  .problem__lead {
+    font-size: clamp(19px, 2vw, 23px);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .problem__lead strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .problem__list {
+    display: grid;
+    gap: 14px;
+  }
+
+  .problem__item {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 24px 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    transition:
+      transform 0.4s var(--ease),
+      box-shadow 0.4s var(--ease),
+      border-color 0.4s var(--ease);
+  }
+
+  .problem__item:hover {
+    transform: translateX(6px);
+    border-color: rgba(154, 107, 67, 0.5);
+    box-shadow: var(--shadow);
+  }
+
+  .problem__num {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--brand);
+  }
+
+  .problem__item p {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .problem__more {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .problem__more svg {
+    width: 20px;
+    height: 20px;
+    color: var(--brand);
+    animation: bob 1.8s var(--ease) infinite;
+  }
+
+  @keyframes bob {
+    50% {
+      transform: translateY(4px);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .problem__grid {
+      grid-template-columns: 1fr;
+    }
+    .problem__copy {
+      position: static;
+    }
+  }
+</style>

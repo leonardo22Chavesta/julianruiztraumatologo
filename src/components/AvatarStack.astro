@@ -1,0 +1,56 @@
+---
+import { media } from '../data/site';
+
+interface Props {
+  text: string;
+  tone?: 'light' | 'dark';
+}
+const { text, tone = 'light' } = Astro.props;
+---
+
+<div class:list={['stack', `stack--${tone}`]}>
+  <div class="stack__faces">
+    {media.avatars.map((src) => <img src={src} alt="" width="44" height="44" loading="lazy" />)}
+  </div>
+  <p>{text}</p>
+</div>
+
+<style>
+  .stack {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .stack__faces {
+    display: flex;
+  }
+  .stack__faces img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--white);
+    margin-left: -12px;
+  }
+  .stack__faces img:first-child {
+    margin-left: 0;
+  }
+  .stack--dark {
+    color: var(--white);
+  }
+  .stack--dark .stack__faces img {
+    border-color: var(--ink);
+  }
+  @media (max-width: 480px) {
+    .stack {
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+  }
+  .stack--light {
+    color: var(--ink);
+  }
+</style>
