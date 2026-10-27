@@ -1,5 +1,11 @@
 ---
-import { faqs } from '../data/site';
+import { faqs as defaultFaqs } from '../data/site';
+
+interface Props {
+  items?: { q: string; a: string }[];
+}
+
+const { items = defaultFaqs } = Astro.props;
 ---
 
 <section class="section faq">
@@ -8,7 +14,7 @@ import { faqs } from '../data/site';
 
     <div class="faq__list" data-faq>
       {
-        faqs.map((f, i) => (
+        items.map((f, i) => (
           <details class="faq__item" data-reveal style={`--delay:${i * 70}ms`}>
             <summary>
               <h2>{f.q}</h2>

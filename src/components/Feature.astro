@@ -1,0 +1,113 @@
+---
+// Bloque texto a la izquierda + imagen a la derecha (en móvil: texto, botón e imagen)
+import CtaButton from './CtaButton.astro';
+
+interface Props {
+  eyebrow: string;
+  image: { src: string; alt: string; width: number; height: number };
+  /** Sin location no se muestra el botón */
+  location?: string;
+}
+
+const { eyebrow, image, location } = Astro.props;
+---
+
+<section class="section feature">
+  <div class="container feature__grid">
+    <div class="feature__copy" data-reveal="left">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 class="feature__title"><slot name="title" /></h2>
+      <div class="feature__body">
+        <slot />
+      </div>
+      {location && <CtaButton location={location} />}
+    </div>
+
+    <div class="feature__media" data-reveal="right" style="--delay:120ms">
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        decoding="async"
+        style={`aspect-ratio:${image.width} / ${image.height}`}
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 100px);
+    align-items: center;
+    max-width: 1140px;
+  }
+
+  .feature__copy {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+
+  .feature__title {
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .feature__body {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  .feature__body :global(strong),
+  .feature__body :global(.feature__label) {
+    color: var(--ink);
+  }
+
+  .feature__body :global(.feature__label) {
+    font-weight: 700;
+  }
+
+  .feature__body :global(ul) {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .feature__body :global(li) {
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .feature__body :global(li)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--brand);
+  }
+
+  .feature__media img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (max-width: 767px) {
+    .feature__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

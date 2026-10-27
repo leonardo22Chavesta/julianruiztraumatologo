@@ -1,5 +1,12 @@
 ---
 import { site, media } from '../data/site';
+
+interface Props {
+  hours?: string;
+  privacy?: string;
+}
+
+const { hours = site.hours, privacy = 'Política de Privacidad y Protección de datos' } = Astro.props;
 ---
 
 <footer class="footer">
@@ -9,11 +16,11 @@ import { site, media } from '../data/site';
     <ul class="footer__info">
       <li><a href={site.phoneHref}>{site.phone}</a></li>
       <li><a href={site.mapsHref} target="_blank" rel="noopener">{site.address}</a></li>
-      <li>{site.hours}</li>
+      <li>{hours}</li>
     </ul>
   </div>
 
-  <div class="footer__bottom">Política de Privacidad y Protección de datos</div>
+  <div class="footer__bottom">{privacy}</div>
 </footer>
 
 <style>

@@ -1,6 +1,21 @@
 ---
 import CtaButton from './CtaButton.astro';
 import { site, media, locationPerks } from '../data/site';
+
+interface Props {
+  perks?: string[];
+  image?: { src: string; alt: string; width: number; height: number };
+}
+
+const {
+  perks = locationPerks,
+  image = {
+    src: media.clinic,
+    alt: 'Consultorio de traumatología en el edificio Qualis, Av. Brasil, Pueblo Libre, Lima',
+    width: 800,
+    height: 756,
+  },
+} = Astro.props;
 ---
 
 <section class="section location">
@@ -11,13 +26,15 @@ import { site, media, locationPerks } from '../data/site';
         Obtén un <em class="accent">diagnóstico claro</em> y recuperación guiada paso a paso.
       </h2>
       <p class="location__text" data-reveal style="--delay:120ms">
-        Si llevas tiempo con la misma molestia y quieres <strong>encontrar la causa y solucionarla</strong>, agenda una
-        consulta y veamos tu caso.
+        <slot>
+          Si llevas tiempo con la misma molestia y quieres <strong>encontrar la causa y solucionarla</strong>, agenda una
+          consulta y veamos tu caso.
+        </slot>
       </p>
 
       <ul class="location__perks" data-reveal style="--delay:200ms">
         {
-          locationPerks.map((p) => (
+          perks.map((p) => (
             <li>
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
@@ -34,7 +51,15 @@ import { site, media, locationPerks } from '../data/site';
     </div>
 
     <div class="location__media" data-reveal="right" style="--delay:120ms">
-      <img src={media.clinic} alt="Consultorio de traumatología en el edificio Qualis, Av. Brasil, Pueblo Libre, Lima" width="800" height="756" loading="lazy" decoding="async" />
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        decoding="async"
+        style={`--ratio:${image.width} / ${image.height}`}
+      />
       <a class="location__pin" href={site.mapsHref} target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" fill="currentColor"></path><circle cx="12" cy="10" r="2.6" fill="#fff"></circle></svg>
         <span>
@@ -71,7 +96,7 @@ import { site, media, locationPerks } from '../data/site';
     color: var(--muted);
   }
 
-  .location__text strong {
+  .location__text :global(strong) {
     color: var(--ink);
   }
 
@@ -107,7 +132,7 @@ import { site, media, locationPerks } from '../data/site';
 
   .location__media img {
     width: 100%;
-    aspect-ratio: 800 / 756;
+    aspect-ratio: var(--ratio);
     object-fit: cover;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);

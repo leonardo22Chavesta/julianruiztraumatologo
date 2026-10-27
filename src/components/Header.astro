@@ -1,6 +1,12 @@
 ---
 import CtaButton from './CtaButton.astro';
 import { media } from '../data/site';
+
+interface Props {
+  cta?: boolean;
+}
+
+const { cta = true } = Astro.props;
 ---
 
 <header class="header" data-header>
@@ -14,9 +20,13 @@ import { media } from '../data/site';
       />
     </a>
 
-    <div class="header__cta">
-      <CtaButton location="header" size="md" variant="gold" />
-    </div>
+    {
+      cta && (
+        <div class="header__cta">
+          <CtaButton location="header" size="md" variant="gold" />
+        </div>
+      )
+    }
   </div>
 </header>
 

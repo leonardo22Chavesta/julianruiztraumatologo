@@ -1,19 +1,27 @@
 ---
-import CtaButton from './CtaButton.astro';
-import { services, specialties, media } from '../data/site';
+import { services as defaultItems } from '../data/site';
+
+interface Props {
+  items?: { title: string; sub: string; img: string; alt: string }[];
+  eyebrow?: string;
+}
+
+const { items = defaultItems, eyebrow = 'Nuestros Servicios' } = Astro.props;
+// 6 servicios: 3 columnas; 4 servicios: 4 columnas (como la web original)
+const cols = items.length % 3 === 0 ? 3 : 4;
 ---
 
 <section class="section section--soft services">
   <div class="container">
     <div class="section-head section-head--center" data-reveal>
-      <span class="eyebrow">Nuestros Servicios</span>
-      <h2 class="services__title">Atendemos a quienes <em class="accent">más lo necesitan</em></h2>
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 class="services__title"><slot name="title">Atendemos a quienes <em class="accent">más lo necesitan</em></slot></h2>
     </div>
 
-    <ul class="services__grid" data-carousel>
+    <ul class:list={['services__grid', `services__grid--${cols}`]} data-carousel>
       {
-        services.map((s, i) => (
-          <li class="service" data-reveal="zoom" style={`--delay:${i * 90}ms`}>
+        items.map((s, i) => (
+          <li class="service" data-reveal="zoom" style={`--delay:${(i % cols) * 90}ms`}>
             <img src={s.img} alt={s.alt} width="400" height="560" loading="lazy" decoding="async" />
             <div class="service__text">
               <h3>{s.title}</h3>
@@ -24,41 +32,11 @@ import { services, specialties, media } from '../data/site';
       }
     </ul>
     <div class="services__dots" aria-hidden="true">
-      {services.map((_, i) => <span class:list={{ 'is-active': i === 0 }} />)}
+      {items.map((_, i) => <span class:list={{ 'is-active': i === 0 }} />)}
     </div>
   </div>
 </section>
 
-<section class="section spec">
-  <div class="container spec__grid">
-    <div class="spec__copy" data-reveal="left">
-      <span class="eyebrow">Traumatología deportiva e infantil</span>
-      <h2 class="spec__title">Técnicas innovadoras con <em class="accent">resultados comprobados</em></h2>
-      <p class="spec__text">
-        Mi objetivo es lograr tu recuperación utilizando <strong>técnicas mínimamente invasivas</strong> que están a la
-        <strong>vanguardia de la medicina deportiva.</strong>
-      </p>
-
-      <p class="spec__label">Médico Traumatólogo Especializado en:</p>
-      <ul class="spec__list">
-        {specialties.map((s) => <li><span set:html={s.replace(/^Especialista en (.+)$/, 'Especialista en <strong>$1</strong>')} /></li>)}
-      </ul>
-
-      <CtaButton location="especialidades" />
-    </div>
-
-    <div class="spec__media" data-reveal="right" style="--delay:120ms">
-      <img
-        src={media.surgery}
-        alt="El Dr. Julián Ruiz, traumatólogo deportivo, durante una cirugía artroscópica"
-        width="600"
-        height="449"
-        loading="lazy"
-          decoding="async"
-      />
-    </div>
-  </div>
-</section>
 
 <script>
   // Puntos del carrusel en móvil
@@ -79,8 +57,7 @@ import { services, specialties, media } from '../data/site';
 </script>
 
 <style>
-  .services__title,
-  .spec__title {
+  .services__title {
     font-size: clamp(28px, 3vw, 36px);
     font-weight: 600;
     color: var(--ink);
@@ -98,6 +75,14 @@ import { services, specialties, media } from '../data/site';
     margin: 0 auto;
     padding: 0;
     list-style: none;
+  }
+
+  .services__grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .services__grid--3 .service {
+    aspect-ratio: 367 / 378;
   }
 
   .service {
@@ -161,67 +146,10 @@ import { services, specialties, media } from '../data/site';
     display: none;
   }
 
-  /* Especialidades: texto a la izquierda, imagen a la derecha */
-  .spec__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(40px, 6vw, 100px);
-    align-items: center;
-    max-width: 1140px;
-  }
-
-  .spec__copy {
-    display: grid;
-    gap: 14px;
-    justify-items: start;
-  }
-
-  .spec__text {
-    color: var(--muted);
-  }
-
-  .spec__text strong {
-    color: var(--ink);
-  }
-
-  .spec__label {
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .spec__list {
-    display: grid;
-    gap: 2px;
-    margin: 0 0 10px;
-    padding: 0;
-    list-style: none;
-  }
-
-  .spec__list li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .spec__list li::before {
-    content: '';
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--brand);
-  }
-
-  .spec__media img {
-    width: 100%;
-    aspect-ratio: 500 / 374;
-    object-fit: cover;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
-  }
-
   /* Tablet: 2 columnas de servicios */
   @media (max-width: 1024px) {
-    .services__grid {
+    .services__grid,
+    .services__grid--3 {
       grid-template-columns: repeat(2, 1fr);
       max-width: 640px;
     }
@@ -242,9 +170,11 @@ import { services, specialties, media } from '../data/site';
     .services__grid::-webkit-scrollbar {
       display: none;
     }
-    .service {
+    .service,
+    .services__grid--3 .service {
       flex: none;
       width: 84%;
+      aspect-ratio: 270 / 378;
       scroll-snap-align: center;
     }
     .service__text {
@@ -273,9 +203,6 @@ import { services, specialties, media } from '../data/site';
       width: 24px;
       border-radius: 9px;
       background: var(--brand);
-    }
-    .spec__grid {
-      grid-template-columns: 1fr;
     }
   }
 </style>

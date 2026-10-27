@@ -1,6 +1,14 @@
 ---
 import Stars from './Stars.astro';
 import { stats, featuredReview } from '../data/site';
+
+interface Props {
+  review?: { quote: string; name: string; avatar: string };
+}
+
+const { review = featuredReview } = Astro.props;
+// La primera frase de la reseña va en negrita
+const [, lead = '', rest = review.quote] = review.quote.match(/^(.+?\.)\s(.*)$/) ?? [];
 ---
 
 <section class="proof" aria-label="Resultados y opiniones">
@@ -18,12 +26,12 @@ import { stats, featuredReview } from '../data/site';
     }
 
     <figure class="proof__card proof__review" data-reveal="zoom" style="--delay:220ms">
-      <blockquote>«<strong>Excelente atención.</strong> {featuredReview.quote.replace('Excelente atención. ', '')}»</blockquote>
+      <blockquote>«<strong>{lead}</strong> {rest}»</blockquote>
       <figcaption>
-        <img src={featuredReview.avatar} alt="" width="60" height="60" loading="lazy" decoding="async" />
+        <img src={review.avatar} alt="" width="60" height="60" loading="lazy" decoding="async" />
         <span>
           <Stars size={15} />
-          {featuredReview.name}
+          {review.name}
         </span>
       </figcaption>
     </figure>

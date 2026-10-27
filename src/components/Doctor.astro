@@ -1,6 +1,12 @@
 ---
 import CtaButton from './CtaButton.astro';
 import { media } from '../data/site';
+
+interface Props {
+  eyebrow?: string;
+}
+
+const { eyebrow = 'Dr. Julián Ruiz | Traumatólogo Internacional' } = Astro.props;
 ---
 
 <section class="section doctor" id="doctor">
@@ -31,15 +37,19 @@ import { media } from '../data/site';
     </div>
 
     <div class="doctor__copy">
-      <span class="eyebrow" data-reveal>Dr. Julián Ruiz | Traumatólogo Internacional</span>
+      <span class="eyebrow" data-reveal>{eyebrow}</span>
       <h2 class="doctor__title" data-reveal style="--delay:60ms">
-        La misión es recuperar <em class="accent">tu movilidad</em>
+        <slot name="title">La misión es recuperar <em class="accent">tu movilidad</em></slot>
       </h2>
-      <p class="doctor__text" data-reveal style="--delay:120ms">
-        Miembro <strong>y profesor de la Orthopedic Trauma Association de Estados Unidos.</strong> Trabaja de cerca con
-        referentes internacionales como el <strong>Dr. Henry B. Ellis,</strong> uno de los especialistas en ortopedia
-        más reconocidos del mundo, <span class="hl">con un solo objetivo</span>
-      </p>
+      <div class="doctor__text" data-reveal style="--delay:120ms">
+        <slot>
+          <p>
+            Miembro <strong>y profesor de la Orthopedic Trauma Association de Estados Unidos.</strong> Trabaja de cerca
+            con referentes internacionales como el <strong>Dr. Henry B. Ellis,</strong> uno de los especialistas en
+            ortopedia más reconocidos del mundo, <span class="hl">con un solo objetivo</span>
+          </p>
+        </slot>
+      </div>
     </div>
   </div>
 
@@ -137,10 +147,12 @@ import { media } from '../data/site';
   }
 
   .doctor__text {
+    display: grid;
+    gap: 14px;
     color: var(--muted);
   }
 
-  .doctor__text strong {
+  .doctor__text :global(strong) {
     color: var(--ink);
   }
 

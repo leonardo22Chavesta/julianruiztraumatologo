@@ -1,13 +1,20 @@
 ---
 import CtaButton from './CtaButton.astro';
 import AvatarStack from './AvatarStack.astro';
+
+interface Props {
+  eyebrow?: string;
+  avatars?: string[];
+}
+
+const { eyebrow = 'Traumatología y Ortopedia', avatars } = Astro.props;
 ---
 
 <section class="section section--dark final">
   <div class="final__glow" aria-hidden="true"></div>
 
   <div class="container final__inner" data-reveal>
-    <span class="eyebrow">Traumatología y Ortopedia</span>
+    <span class="eyebrow">{eyebrow}</span>
     <h2 class="final__title">Recupérate y vuelve a <em class="accent">como estabas antes</em></h2>
     <p class="final__text">
       <strong>No necesitas seguir con el dolor.</strong> Vuelve a correr, trabajar y realizar tus actividades con
@@ -15,7 +22,7 @@ import AvatarStack from './AvatarStack.astro';
     </p>
     <div class="final__cta">
       <CtaButton location="final" variant="gold" />
-      <AvatarStack text="Únete a las +2,420 personas recuperadas" tone="dark" />
+      <AvatarStack text="Únete a las +2,420 personas recuperadas" tone="dark" avatars={avatars} />
     </div>
   </div>
 </section>

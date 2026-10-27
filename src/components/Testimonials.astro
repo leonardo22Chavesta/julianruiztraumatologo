@@ -1,7 +1,13 @@
 ---
 import CtaButton from './CtaButton.astro';
 import Stars from './Stars.astro';
-import { testimonials, media } from '../data/site';
+import { testimonials as defaultItems, media } from '../data/site';
+
+interface Props {
+  items?: typeof defaultItems;
+}
+
+const { items = defaultItems } = Astro.props;
 ---
 
 <section class="section section--soft testi">
@@ -12,7 +18,7 @@ import { testimonials, media } from '../data/site';
 
     <div class="testi__grid">
       {
-        testimonials.map((t, i) => (
+        items.map((t, i) => (
           <article class="card" data-reveal="zoom" style={`--delay:${i * 110}ms`}>
             <div class="card__photo">
               <img src={t.photo} alt={t.photoAlt} width="400" height="300" loading="lazy" decoding="async" />

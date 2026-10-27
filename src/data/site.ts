@@ -33,6 +33,7 @@ export const media = {
   otaCertificate: `${IMG}/imgi_8_miembro-ota-864x667-1.webp`,
   surgery: `${IMG}/Airbrush-IMAGE-ENHANCER-1776346149418-1776346149418.webp`,
   clinic: `${IMG}/unnamed-8-1-640.webp`,
+  mom: `${IMG}/unnamed-1.webp`,
   handshake: `${IMG}/Diseno-sin-titulo-24.webp`,
   google: `${IMG}/logo-google-96.webp`,
   avatars: [`${IMG}/unnamed-8-2-1.webp`, `${IMG}/unnamed-9-1.webp`, `${IMG}/unnamed-10.webp`],

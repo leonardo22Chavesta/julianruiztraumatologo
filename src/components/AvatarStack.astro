@@ -4,13 +4,14 @@ import { media } from '../data/site';
 interface Props {
   text: string;
   tone?: 'light' | 'dark';
+  avatars?: string[];
 }
-const { text, tone = 'light' } = Astro.props;
+const { text, tone = 'light', avatars = media.avatars } = Astro.props;
 ---
 
 <div class:list={['stack', `stack--${tone}`]}>
   <div class="stack__faces">
-    {media.avatars.map((src) => <img src={src} alt="" width="44" height="44" loading="lazy" decoding="async" />)}
+    {avatars.map((src) => <img src={src} alt="" width="44" height="44" loading="lazy" decoding="async" />)}
   </div>
   <p>{text}</p>
 </div>

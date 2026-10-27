@@ -2,6 +2,12 @@
 import CtaButton from './CtaButton.astro';
 import AvatarStack from './AvatarStack.astro';
 import { steps } from '../data/site';
+
+interface Props {
+  avatars?: string[];
+}
+
+const { avatars } = Astro.props;
 ---
 
 <section class="section section--soft process">
@@ -34,7 +40,7 @@ import { steps } from '../data/site';
 
     <div class="cta-row cta-row--center process__cta" data-reveal>
       <CtaButton location="proceso" />
-      <AvatarStack text="Únete a las +11,420 personas recuperadas" />
+      <AvatarStack text="Únete a las +11,420 personas recuperadas" avatars={avatars} />
     </div>
   </div>
 </section>

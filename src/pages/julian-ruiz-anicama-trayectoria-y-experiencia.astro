@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ProofBar from '../components/ProofBar.astro';
+import Curriculum from '../components/Curriculum.astro';
+import LogoStrip from '../components/LogoStrip.astro';
+import Feature from '../components/Feature.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppWidget from '../components/WhatsAppWidget.astro';
+import { media } from '../data/site';
+import { hero } from '../data/artroscopia';
+import { page, cvPdf, profile } from '../data/trayectoria';
+---
+
+<Layout title={page.title} description={page.description} path={page.path} faqs={[]} ogImage={hero.image}>
+  <link slot="head" rel="preload" as="image" href={hero.image} fetchpriority="high" />
+
+  <!-- Como en la web original, esta página no lleva botón en el header ni cierre oscuro -->
+  <Header cta={false} />
+  <main>
+    <Hero
+      image={{
+        src: hero.image,
+        alt: 'Dr. Julián Ruiz Anicama, cirujano ortopedista y traumatólogo en Lima',
+        width: 816,
+        height: 1020,
+      }}
+      cta={{ href: cvPdf, label: 'Descargar Trayectoria PDF', download: true }}
+      checks={false}
+    >
+      <Fragment slot="headline">Curriculum Vitae <br /><strong>(Resumido)</strong></Fragment>
+      <ul slot="lead">
+        {profile.map((p, i) => <li>{i === 0 ? <strong>{p}</strong> : p}</li>)}
+      </ul>
+    </Hero>
+
+    <ProofBar />
+
+    <Curriculum />
+
+    <LogoStrip />
+
+    <Feature
+      eyebrow="Perteneciente a la OTA"
+      image={{
+        src: media.otaCertificate,
+        alt: 'Certificado de miembro clínico internacional de la Orthopaedic Trauma Association a nombre del Dr. Julián Ruiz',
+        width: 500,
+        height: 386,
+      }}
+    >
+      <Fragment slot="title">Orthopaedic <em class="accent">Trauma Association</em></Fragment>
+      <p>
+        Mi objetivo es lograr tu recuperación utilizando <strong>técnicas mínimamente invasivas</strong> que están a la
+        <strong>vanguardia de la medicina deportiva.</strong>
+      </p>
+    </Feature>
+  </main>
+  <Footer />
+  <WhatsAppWidget />
+</Layout>

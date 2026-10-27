@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ProofBar from '../components/ProofBar.astro';
+import Problem from '../components/Problem.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Doctor from '../components/Doctor.astro';
+import LogoStrip from '../components/LogoStrip.astro';
+import Services from '../components/Services.astro';
+import Feature from '../components/Feature.astro';
+import Process from '../components/Process.astro';
+import Location from '../components/Location.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppWidget from '../components/WhatsAppWidget.astro';
+import { media } from '../data/site';
+import {
+  page,
+  hero,
+  review,
+  testimonials,
+  services,
+  recovery,
+  avatars,
+  locationPerks,
+  faqs,
+} from '../data/artroscopia';
+---
+
+<Layout title={page.title} description={page.description} path={page.path} faqs={faqs} ogImage={hero.image}>
+  <link slot="head" rel="preload" as="image" href={hero.image} fetchpriority="high" />
+
+  <Header />
+  <main>
+    <!-- Mismo orden de secciones que la web original de /artroscopia -->
+    <Hero image={{ src: hero.image, alt: hero.imageAlt, width: 816, height: 1020 }}>
+      <Fragment slot="badge">
+        <img src={hero.spot} alt="SPOT – Sociedad Peruana de Ortopedia y Traumatología" width="480" height="101" />
+        <span>Cirujano Ortopédico y Miembro de la Sociedad Norteamericana de Artroscopia</span>
+      </Fragment>
+      <Fragment slot="headline">
+        <strong>Vuelve a moverte. Artroscopia</strong> y recuperación guiada paso a paso.
+      </Fragment>
+      <Fragment slot="lead">
+        ¿Tienes indicación quirúrgica? <strong>El Dr. Julián Ruiz, cirujano ortopédico con 15 años de experiencia
+        evalúa tu caso.</strong> Antes, durante y después.
+      </Fragment>
+    </Hero>
+
+    <ProofBar review={review} />
+
+    <Problem eyebrow="Cirugía Traumatológica">
+      <Fragment slot="title">Vuelve a moverte <em class="accent">como antes</em></Fragment>
+      <p>
+        <span class="hl">Te dijeron que necesitas cirugía. Y temes no volver a ser el mismo de antes.</span>
+      </p>
+      <p>
+        <span class="hl">La mayoría de pacientes que llegan a nosotros ya probaron otros caminos.</span> Les damos algo
+        que nadie les dio antes: <strong>una respuesta honesta, precisa y con un plan claro.</strong>
+      </p>
+      <p><strong>Sea cual sea tu caso, hay una solución.</strong></p>
+    </Problem>
+
+    <Testimonials items={testimonials} />
+
+    <Doctor eyebrow="Cirujano Traumatológico">
+      <Fragment slot="title">
+        La artroscopia bien hecha empieza <em class="accent">antes de entrar al quirófano.</em>
+      </Fragment>
+      <p>Más de <strong>15 años</strong> realizando <strong>artroscopias de rodilla, hombro y tobillo.</strong></p>
+      <p>
+        <strong>Es miembro internacional de la AANA</strong> — la Sociedad Norteamericana de Artroscopia y trabaja de
+        cerca con referentes como el <strong>Dr. Henry B. Ellis, especialista en ortopedia de referencia
+        internacional.</strong>
+      </p>
+    </Doctor>
+
+    <LogoStrip />
+
+    <Services items={services}>
+      <Fragment slot="title">Realizamos artroscopia para <em class="accent">estas lesiones y condiciones</em></Fragment>
+    </Services>
+
+    <Feature
+      eyebrow="Cirujano Deportivo y Pediatra"
+      location="recuperacion"
+      image={{
+        src: media.mom,
+        alt: 'El Dr. Julián Ruiz junto a una paciente con bota ortopédica durante su recuperación',
+        width: 500,
+        height: 631,
+      }}
+    >
+      <Fragment slot="title">Tiempo de <em class="accent">recuperación</em></Fragment>
+      <p>¿Cuándo caminarás con normalidad? ¿Cuándo volverás al trabajo? ¿Cuándo retomas tu deporte?</p>
+      <p>
+        <strong>El Dr. Ruiz responde todas esas preguntas</strong> antes de que decidas realizar tu operación.
+      </p>
+      <p class="feature__label">Tiempos orientativos de recuperación:</p>
+      <ul>
+        {
+          recovery.map((r) => (
+            <li>
+              <strong>{r.label}:</strong> {r.text}
+            </li>
+          ))
+        }
+      </ul>
+      <p>En tu consulta preoperatoria recibes el <strong>protocolo específico para tu caso.</strong></p>
+    </Feature>
+
+    <Process avatars={avatars} />
+
+    <Location
+      perks={locationPerks}
+      image={{
+        src: media.surgery,
+        alt: 'El Dr. Julián Ruiz preparándose para una cirugía artroscópica en Lima',
+        width: 600,
+        height: 449,
+      }}
+    >
+      Si tienes dudas sobre si realmente necesitas una cirugía, buscas una segunda opinión o deseas realizarla.
+      <strong>Lo primero es agendar una evaluación y revisar tu caso a detalle.</strong>
+    </Location>
+
+    <Faq items={faqs} />
+
+    <FinalCta eyebrow="Cirugía Ortopédica y Traumatología" avatars={avatars} />
+  </main>
+  <Footer hours="Lunes a Sábado disponible en emergencias las 24hrs" privacy="Política de privacidad" />
+  <WhatsAppWidget />
+</Layout>

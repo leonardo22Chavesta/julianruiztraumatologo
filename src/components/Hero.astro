@@ -2,11 +2,24 @@
 import CtaButton from './CtaButton.astro';
 import Stars from './Stars.astro';
 import { media, heroChecks } from '../data/site';
+
+interface Props {
+  /** Foto en lugar del video (p. ej. /artroscopia) */
+  image?: { src: string; alt: string; width: number; height: number };
+  /** Botón principal distinto a WhatsApp (p. ej. descargar el CV) */
+  cta?: { href: string; label: string; download?: boolean };
+  checks?: boolean;
+}
+
+const { image, cta, checks = true } = Astro.props;
+const hasBadge = Astro.slots.has('badge');
 ---
 
 <section class="hero" id="inicio">
   <div class="hero__bg" aria-hidden="true"></div>
 
+  {
+    !image && (
   <div class="hero__video" data-reveal="right" style="--delay:120ms">
     <video
       src={`${media.vsl}#t=0.1`}
@@ -19,23 +32,48 @@ import { media, heroChecks } from '../data/site';
       controlslist="nodownload"
       aria-label="Video de presentación del Dr. Julián Ruiz, traumatólogo en Lima"></video>
   </div>
+    )
+  }
 
   <div class="container hero__grid">
+    {
+      image && (
+        <div class="hero__photo" data-reveal="right" style="--delay:120ms">
+          <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchpriority="high" />
+        </div>
+      )
+    }
+
     <div class="hero__copy">
+      {
+        hasBadge && (
+          <div class="hero__badge" data-reveal>
+            <slot name="badge" />
+          </div>
+        )
+      }
       <h1 class="hero__title">
-        <span class="hero__eyebrow" data-reveal>
-          <img src={media.heroIcon} alt="" width="40" height="40" />
-          Traumatólogo en Lima
-        </span>
+        {
+          !hasBadge && (
+            <span class="hero__eyebrow" data-reveal>
+              <img src={media.heroIcon} alt="" width="40" height="40" />
+              Traumatólogo en Lima
+            </span>
+          )
+        }
         <span class="hero__headline" data-reveal style="--delay:80ms">
-          Entra con dolor y sal sabiendo exactamente <strong>qué hacer para recuperarte.</strong>
+          <slot name="headline">
+            Entra con dolor y sal sabiendo exactamente <br class="hero__br" /><strong>qué hacer para recuperarte.</strong>
+          </slot>
         </span>
       </h1>
 
-      <p class="hero__lead" data-reveal style="--delay:160ms">
-        Con las <strong>técnicas más avanzadas</strong>, te ofrecemos un <strong>diagnóstico preciso</strong> y un
-        <strong>plan claro</strong> para que vuelvas a moverte, a entrenar y a vivir sin limitaciones.
-      </p>
+      <div class="hero__lead" data-reveal style="--delay:160ms">
+        <slot name="lead"><p>
+          Con las <strong>técnicas más avanzadas</strong>, te ofrecemos un <strong>diagnóstico preciso</strong> y un
+          <strong>plan claro</strong> para que vuelvas a moverte, a entrenar y a vivir sin limitaciones.
+        </p></slot>
+      </div>
 
       <div class="hero__rating" data-reveal style="--delay:200ms">
         <img src={media.google} alt="Google" width="28" height="28" />
@@ -44,10 +82,10 @@ import { media, heroChecks } from '../data/site';
       </div>
 
       <div data-reveal style="--delay:240ms">
-        <CtaButton location="hero" />
+        <CtaButton location="hero" {...cta} />
       </div>
 
-      <ul class="hero__checks" data-reveal style="--delay:300ms">
+      {checks && <ul class="hero__checks" data-reveal style="--delay:300ms">
         {
           heroChecks.map((item) => (
             <li>
@@ -58,7 +96,7 @@ import { media, heroChecks } from '../data/site';
             </li>
           ))
         }
-      </ul>
+      </ul>}
     </div>
   </div>
 </section>
@@ -127,6 +165,49 @@ import { media, heroChecks } from '../data/site';
     gap: 22px;
   }
 
+  /* Variante con foto (artroscopia): foto en la columna derecha */
+  .hero__photo {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+    width: min(400px, 100%);
+  }
+
+  .hero__photo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hero__copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hero__badge {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: min(400px, 100%);
+    padding: 6px 14px;
+    border: 1px solid rgba(154, 107, 67, 0.4);
+    border-radius: var(--radius-lg);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+    background: var(--white);
+  }
+
+  .hero__badge :global(img) {
+    flex: none;
+    width: 46%;
+    height: auto;
+  }
+
   .hero__eyebrow {
     display: flex;
     font-family: var(--font-body);
@@ -156,8 +237,7 @@ import { media, heroChecks } from '../data/site';
     color: var(--ink);
   }
 
-  .hero__headline strong {
-    display: block;
+  .hero__headline :global(strong) {
     font-weight: 700;
     background: linear-gradient(90deg, var(--ink), var(--brand) 60%, var(--brand-deep));
     -webkit-background-clip: text;
@@ -170,7 +250,32 @@ import { media, heroChecks } from '../data/site';
     color: var(--muted);
   }
 
-  .hero__lead strong {
+  .hero__lead :global(ul) {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+
+  .hero__lead :global(li) {
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .hero__lead :global(li)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--brand);
+  }
+
+  .hero__lead :global(strong) {
     color: var(--ink);
   }
 
@@ -251,6 +356,24 @@ import { media, heroChecks } from '../data/site';
     .hero__grid {
       grid-template-columns: 1fr;
     }
+    .hero__photo,
+    .hero__copy {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    .hero__photo {
+      width: 100%;
+      max-width: 640px;
+      margin: 16px 0 24px;
+    }
+    .hero__photo img {
+      aspect-ratio: 16 / 10;
+      object-position: center 20%;
+    }
+    .hero__badge {
+      width: 100%;
+      justify-content: center;
+    }
     .hero__copy {
       max-width: 640px;
       margin-inline: auto;
@@ -292,8 +415,15 @@ import { media, heroChecks } from '../data/site';
     .hero__headline {
       font-size: 27px;
     }
-    .hero__headline strong {
-      display: inline;
+    .hero__photo {
+      margin: 12px 0 16px;
+    }
+    .hero__badge {
+      padding: 4px 10px;
+      font-size: 11.5px;
+    }
+    .hero__br {
+      display: none;
     }
     .hero__lead {
       font-size: 15px;

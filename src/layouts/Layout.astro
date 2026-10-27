@@ -1,6 +1,23 @@
 ---
 import '../styles/global.css';
-import { site, media, faqs } from '../data/site';
+import { site, media, faqs as defaultFaqs } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+  faqs?: { q: string; a: string }[];
+  ogImage?: string;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  path = '/',
+  faqs = defaultFaqs,
+  ogImage = media.doctorEllis,
+} = Astro.props;
+const canonical = new URL(path, 'https://julianruiztraumatologo.com').href;
 
 const fontsHref =
   'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap';
@@ -11,10 +28,10 @@ const schema = {
     {
       '@type': 'Physician',
       name: 'Dr. Julián Ruiz',
-      description: site.description,
+      description,
       medicalSpecialty: ['Orthopedic', 'PediatricOrthopedics', 'SportsMedicine'],
       telephone: '+51987597202',
-      url: 'https://julianruiztraumatologo.com/',
+      url: canonical,
       image: `https://julianruiztraumatologo.com${media.logo}`,
       address: {
         '@type': 'PostalAddress',
@@ -26,7 +43,7 @@ const schema = {
       },
       aggregateRating: { '@type': 'AggregateRating', ratingValue: '5', reviewCount: '357' },
     },
-    {
+    faqs.length > 0 && {
       '@type': 'FAQPage',
       mainEntity: faqs.map((f) => ({
         '@type': 'Question',
@@ -34,7 +51,7 @@ const schema = {
         acceptedAnswer: { '@type': 'Answer', text: f.a },
       })),
     },
-  ],
+  ].filter(Boolean),
 };
 ---
 
@@ -43,23 +60,26 @@ const schema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.title}</title>
-    <meta name="description" content={site.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="canonical" href="https://julianruiztraumatologo.com/" />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" href={media.favicon} />
     <link rel="apple-touch-icon" href={media.favicon} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
-    <meta property="og:title" content={site.title} />
-    <meta property="og:description" content={site.description} />
-    <meta property="og:image" content={`https://julianruiztraumatologo.com${media.doctorEllis}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`https://julianruiztraumatologo.com${ogImage}`} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Imagen inicial del video (lo primero que se ve) -->
-    <link rel="preload" as="image" href={media.vslPoster} fetchpriority="high" />
+    <slot name="head">
+      <link rel="preload" as="image" href={media.vslPoster} fetchpriority="high" />
+    </slot>
     <!-- Fuentes sin bloquear el render -->
     <link rel="preload" as="style" href={fontsHref} />
     <link rel="stylesheet" href={fontsHref} media="print" onload="this.media='all'" />

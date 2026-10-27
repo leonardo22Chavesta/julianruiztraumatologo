@@ -1,20 +1,30 @@
+---
+interface Props {
+  eyebrow?: string;
+}
+
+const { eyebrow = 'Servicios de traumatología' } = Astro.props;
+---
+
 <section class="section section--soft problem">
   <div class="container problem__inner">
-    <span class="eyebrow" data-reveal>Servicios de traumatología</span>
+    <span class="eyebrow" data-reveal>{eyebrow}</span>
     <h2 class="problem__title" data-reveal style="--delay:60ms">
-      Muchos pacientes ya probaron varios tratamientos <em class="accent">sin éxito.</em>
+      <slot name="title">Muchos pacientes ya probaron varios tratamientos <em class="accent">sin éxito.</em></slot>
     </h2>
 
     <div class="problem__box" data-reveal style="--delay:140ms">
-      <p>
-        <span class="hl">Vienen para un segundo diagnóstico.</span> Y aquí es donde termina el ciclo.
-      </p>
-      <p>
-        <strong>Si llevas meses con dolor,</strong> <span class="hl">tu hijo camina raro</span>,
-        <strong>te mandaron un diagnóstico alarmante</strong> o
-        <span class="hl">deseas estar como estabas antes de la lesión</span>,
-        <a href="#doctor">sigue leyendo.</a>
-      </p>
+      <slot>
+        <p>
+          <span class="hl">Vienen para un segundo diagnóstico.</span> Y aquí es donde termina el ciclo.
+        </p>
+        <p>
+          <strong>Si llevas meses con dolor,</strong> <span class="hl">tu hijo camina raro</span>,
+          <strong>te mandaron un diagnóstico alarmante</strong> o
+          <span class="hl">deseas estar como estabas antes de la lesión</span>,
+          <a href="#doctor">sigue leyendo.</a>
+        </p>
+      </slot>
     </div>
   </div>
 </section>
@@ -52,11 +62,11 @@
     box-shadow: var(--shadow-sm);
   }
 
-  .problem__box strong {
+  .problem__box :global(strong) {
     color: var(--ink);
   }
 
-  .problem__box a {
+  .problem__box :global(a) {
     font-weight: 700;
     color: var(--brand-dark);
     text-underline-offset: 3px;
