@@ -12,7 +12,6 @@ export const site = {
   title: 'Julián Ruiz ✦ Traumatólogo Deportivo e Infantil en Lima',
   description:
     'Traumatólogo deportivo e infantil en Lima ✦ Diagnóstico preciso, plan claro y más de 2,800 pacientes recuperados. Cita al mismo día. Pueblo Libre.',
-  gtmId: 'GTM-T7GV3DR9',
   whatsapp: waHref,
   phone: '987 597 202',
   phoneHref: 'tel:+51987597202',

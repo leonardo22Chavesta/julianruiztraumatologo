@@ -15,7 +15,7 @@ const { href = site.whatsapp, label = site.cta, location, size = 'lg', variant =
 ---
 
 <a
-  class:list={['cta', `cta--${size}`, `cta--${variant}`]}
+  class:list={['cta', `cta--${size}`, `cta--${variant}`, { 'btn-agendar': !download }]}
   href={href}
   target={download ? undefined : '_blank'}
   rel={download ? undefined : 'noopener'}

@@ -58,6 +58,13 @@ const schema = {
 <!doctype html>
 <html lang="es" class="no-js">
   <head>
+    <!-- Google Tag Manager -->
+    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T7GV3DR9');</script>
+    <!-- End Google Tag Manager -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
@@ -85,36 +92,15 @@ const schema = {
     <link rel="stylesheet" href={fontsHref} media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
 
-    <script is:inline define:vars={{ gtmId: site.gtmId }}>
-      document.documentElement.classList.remove('no-js');
-      // GTM se carga cuando la página ya terminó de cargar, para no competir con el contenido
-      window.dataLayer = window.dataLayer || [];
-      window.addEventListener('load', function () {
-        setTimeout(function () {
-          (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-          })(window, document, 'script', 'dataLayer', gtmId);
-        }, 1500);
-      });
-    </script>
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
 
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body>
-    <noscript>
-      <iframe
-        src={`https://www.googletagmanager.com/ns.html?id=${site.gtmId}`}
-        height="0"
-        width="0"
-        style="display:none;visibility:hidden"></iframe>
-    </noscript>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7GV3DR9"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
     <slot />
 

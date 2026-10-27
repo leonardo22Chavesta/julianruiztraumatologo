@@ -7,7 +7,7 @@ const waPath =
 
 <!-- Icono flotante de WhatsApp (escritorio y móvil): abre el chat con el mensaje ya escrito -->
 <div class="wa" data-wa>
-  <a class="wa__bubble" href={site.whatsapp} target="_blank" rel="noopener" data-cta="widget-burbuja">
+  <a class="wa__bubble wsp-flotante" href={site.whatsapp} target="_blank" rel="noopener" data-cta="widget-burbuja">
     <img src={media.faviconSmall} alt="" width="36" height="36" loading="lazy" decoding="async" />
     <span>
       <strong>Dr. Julián Ruiz</strong>
@@ -16,7 +16,7 @@ const waPath =
   </a>
   <button class="wa__close" type="button" aria-label="Cerrar mensaje" data-wa-close>×</button>
 
-  <a class="wa__fab" href={site.whatsapp} target="_blank" rel="noopener" data-cta="widget" aria-label={`Escribir por WhatsApp: ${waMessage}`}>
+  <a class="wa__fab wsp-flotante" href={site.whatsapp} target="_blank" rel="noopener" data-cta="widget" aria-label={`Escribir por WhatsApp: ${waMessage}`}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={waPath}></path></svg>
     <span class="wa__badge" aria-hidden="true">1</span>
   </a>
