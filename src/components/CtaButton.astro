@@ -6,7 +6,7 @@ interface Props {
   label?: string;
   location: string;
   size?: 'md' | 'lg';
-  variant?: 'brand' | 'light';
+  variant?: 'brand' | 'light' | 'gold';
 }
 
 const { href = site.whatsapp, label = site.cta, location, size = 'lg', variant = 'brand' } = Astro.props;
@@ -67,6 +67,12 @@ const { href = site.whatsapp, label = site.cta, location, size = 'lg', variant =
     color: var(--on-brand);
     background: linear-gradient(90deg, var(--brand-dark), var(--brand));
     box-shadow: 0 14px 30px -14px rgba(154, 107, 67, 0.8);
+  }
+
+  .cta--gold {
+    color: var(--ink);
+    background: linear-gradient(90deg, var(--brand-deep), #e2c39d);
+    box-shadow: 0 14px 30px -14px rgba(200, 162, 122, 0.8);
   }
 
   .cta--light {

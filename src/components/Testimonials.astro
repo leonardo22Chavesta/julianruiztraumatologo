@@ -4,17 +4,16 @@ import Stars from './Stars.astro';
 import { testimonials, media } from '../data/site';
 ---
 
-<section class="section testi">
+<section class="section section--soft testi">
   <div class="container">
     <div class="section-head section-head--center" data-reveal>
-      <span class="eyebrow">Historias reales</span>
-      <h2 class="section-title">Lo dicen quienes <em class="accent">ya dieron el paso</em></h2>
+      <h2 class="testi__title">Lo dicen quienes <em class="accent">ya dieron el paso</em></h2>
     </div>
 
     <div class="testi__grid">
       {
         testimonials.map((t, i) => (
-          <article class="card" data-reveal style={`--delay:${i * 110}ms`}>
+          <article class="card" data-reveal="zoom" style={`--delay:${i * 110}ms`}>
             <div class="card__photo">
               <img src={t.photo} alt={t.photoAlt} width="400" height="300" loading="lazy" />
             </div>
@@ -23,9 +22,9 @@ import { testimonials, media } from '../data/site';
               <h3>{t.title}</h3>
               <blockquote>«{t.quote}»</blockquote>
               <footer class="card__author">
-                <img class="card__avatar" src={t.avatar} alt="" width="44" height="44" loading="lazy" />
+                <img class="card__avatar" src={t.avatar} alt="" width="55" height="55" loading="lazy" />
                 <span>{t.name}</span>
-                <img class="card__google" src={media.google} alt="Reseña de Google" width="22" height="22" loading="lazy" />
+                <img class="card__google" src={media.google} alt="Reseña de Google" width="40" height="40" loading="lazy" />
               </footer>
             </div>
           </article>
@@ -40,17 +39,23 @@ import { testimonials, media } from '../data/site';
 </section>
 
 <style>
-  .testi {
-    background:
-      radial-gradient(50% 40% at 50% 0%, rgba(154, 107, 67, 0.1), transparent 70%),
-      var(--white);
+  .testi .section-head {
+    margin-bottom: 32px;
+  }
+
+  .testi__title {
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 600;
+    color: var(--ink);
   }
 
   .testi__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 20px;
     align-items: stretch;
+    max-width: 1120px;
+    margin-inline: auto;
   }
 
   .card {
@@ -60,13 +65,15 @@ import { testimonials, media } from '../data/site';
     overflow: hidden;
     color: var(--text);
     background: var(--white);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow);
-    transition: transform 0.5s var(--ease);
+    border: 1px solid var(--ink);
+    transition:
+      transform 0.5s var(--ease),
+      box-shadow 0.5s var(--ease);
   }
 
   .card:hover {
     transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
   }
 
   .card__photo {
@@ -76,6 +83,7 @@ import { testimonials, media } from '../data/site';
   .card__photo img {
     width: 100%;
     aspect-ratio: 4 / 3;
+    object-position: center top;
     object-fit: cover;
     transition: transform 0.8s var(--ease);
   }
@@ -93,7 +101,8 @@ import { testimonials, media } from '../data/site';
   }
 
   .card h3 {
-    font-size: 22px;
+    font-size: 19px;
+    font-weight: 700;
     line-height: 1.22;
     color: var(--ink);
   }
@@ -118,15 +127,15 @@ import { testimonials, media } from '../data/site';
   }
 
   .card__avatar {
-    width: 44px;
-    height: 44px;
+    width: 55px;
+    height: 55px;
     border-radius: 50%;
     object-fit: cover;
   }
 
   .card__google {
-    width: 22px;
-    height: 22px;
+    width: 40px;
+    height: 40px;
     margin-left: auto;
     object-fit: contain;
   }
@@ -135,7 +144,6 @@ import { testimonials, media } from '../data/site';
     .testi__grid {
       grid-template-columns: 1fr;
       max-width: 560px;
-      margin-inline: auto;
     }
   }
 </style>

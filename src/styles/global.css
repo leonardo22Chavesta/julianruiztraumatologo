@@ -58,6 +58,7 @@ img,
 video {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 a {
@@ -107,16 +108,40 @@ em.accent {
   color: var(--white);
 }
 
+/* Etiqueta tipo píldora, en la misma posición que la web original */
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
   font-family: var(--font-body);
   font-size: 12.5px;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--brand);
+  color: var(--brand-dark);
+  background: rgba(154, 107, 67, 0.1);
+  border: 1px solid rgba(154, 107, 67, 0.18);
+}
+
+.section--dark .eyebrow {
+  color: var(--brand-deep);
+  background: rgba(200, 162, 122, 0.12);
+  border-color: rgba(200, 162, 122, 0.25);
+}
+
+/* Subrayado que se dibuja al entrar en pantalla */
+.hl {
+  font-weight: 700;
+  color: var(--ink);
+  background: linear-gradient(transparent 62%, rgba(200, 162, 122, 0.45) 62%) no-repeat 0 0 / 0% 100%;
+  transition: background-size 1.1s var(--ease) 0.35s;
+}
+
+.is-visible .hl,
+.no-js .hl {
+  background-size: 100% 100%;
 }
 
 .section-title {
@@ -178,6 +203,18 @@ em.accent {
     opacity 0.9s var(--ease),
     transform 0.9s var(--ease);
   transition-delay: var(--delay, 0ms);
+}
+
+[data-reveal="left"] {
+  transform: translateX(-36px);
+}
+
+[data-reveal="right"] {
+  transform: translateX(36px);
+}
+
+[data-reveal="zoom"] {
+  transform: scale(0.94);
 }
 
 [data-reveal].is-visible {

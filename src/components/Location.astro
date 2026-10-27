@@ -3,19 +3,16 @@ import CtaButton from './CtaButton.astro';
 import { site, media, locationPerks } from '../data/site';
 ---
 
-<section class="section section--soft location">
+<section class="section location">
   <div class="container location__grid">
     <div class="location__copy">
-      <span class="eyebrow" data-reveal>Ubicación</span>
-      <h2 class="section-title" data-reveal style="--delay:60ms">
-        Ubicados en Qualis, <em class="accent">Pueblo Libre</em> Lima
+      <span class="eyebrow" data-reveal>Ubicados en Qualis, Pueblo Libre Lima</span>
+      <h2 class="location__title" data-reveal style="--delay:60ms">
+        Obtén un <em class="accent">diagnóstico claro</em> y recuperación guiada paso a paso.
       </h2>
-      <p class="location__strong" data-reveal style="--delay:120ms">
-        Obtén un diagnóstico claro y recuperación guiada paso a paso.
-      </p>
-      <p class="section-lead" data-reveal style="--delay:160ms">
-        Si llevas tiempo con la misma molestia y quieres encontrar la causa y solucionarla, agenda una consulta y veamos
-        tu caso.
+      <p class="location__text" data-reveal style="--delay:120ms">
+        Si llevas tiempo con la misma molestia y quieres <strong>encontrar la causa y solucionarla</strong>, agenda una
+        consulta y veamos tu caso.
       </p>
 
       <ul class="location__perks" data-reveal style="--delay:200ms">
@@ -36,8 +33,8 @@ import { site, media, locationPerks } from '../data/site';
       </div>
     </div>
 
-    <div class="location__media" data-reveal style="--delay:120ms">
-      <img src={media.clinic} alt="Edificio Qualis en Av. Brasil, Pueblo Libre" width="800" height="756" loading="lazy" />
+    <div class="location__media" data-reveal="right" style="--delay:120ms">
+      <img src={media.clinic} alt="Consultorio de traumatología en el edificio Qualis, Av. Brasil, Pueblo Libre, Lima" width="800" height="756" loading="lazy" />
       <a class="location__pin" href={site.mapsHref} target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" fill="currentColor"></path><circle cx="12" cy="10" r="2.6" fill="#fff"></circle></svg>
         <span>
@@ -52,33 +49,40 @@ import { site, media, locationPerks } from '../data/site';
 <style>
   .location__grid {
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: clamp(48px, 7vw, 96px);
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 100px);
     align-items: center;
+    max-width: 1140px;
   }
 
   .location__copy {
     display: grid;
-    gap: 22px;
+    gap: 16px;
     justify-items: start;
   }
 
-  .location__strong {
-    font-family: var(--font-display);
-    font-size: clamp(21px, 2.2vw, 26px);
-    line-height: 1.3;
+  .location__title {
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .location__text {
+    color: var(--muted);
+  }
+
+  .location__text strong {
     color: var(--ink);
   }
 
   .location__perks {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px 24px;
+    gap: 10px;
     margin: 6px 0 10px;
     padding: 0;
     list-style: none;
-    font-weight: 600;
-    font-size: 15px;
+    font-weight: 500;
+    font-size: 16.5px;
   }
 
   .location__perks li {
@@ -103,7 +107,7 @@ import { site, media, locationPerks } from '../data/site';
 
   .location__media img {
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 800 / 756;
     object-fit: cover;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
@@ -156,9 +160,4 @@ import { site, media, locationPerks } from '../data/site';
     }
   }
 
-  @media (max-width: 520px) {
-    .location__perks {
-      grid-template-columns: 1fr;
-    }
-  }
 </style>

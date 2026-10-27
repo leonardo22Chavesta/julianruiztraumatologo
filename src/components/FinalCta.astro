@@ -1,21 +1,20 @@
 ---
 import CtaButton from './CtaButton.astro';
 import AvatarStack from './AvatarStack.astro';
-import { media } from '../data/site';
 ---
 
-<section class="final">
-  <img class="final__bg" src={media.handshake} alt="" width="600" height="400" loading="lazy" />
-  <div class="final__overlay" aria-hidden="true"></div>
+<section class="section section--dark final">
+  <div class="final__glow" aria-hidden="true"></div>
 
   <div class="container final__inner" data-reveal>
     <span class="eyebrow">Traumatología y Ortopedia</span>
     <h2 class="final__title">Recupérate y vuelve a <em class="accent">como estabas antes</em></h2>
     <p class="final__text">
-      No necesitas seguir con el dolor. Vuelve a correr, trabajar y realizar tus actividades con tranquilidad.
+      <strong>No necesitas seguir con el dolor.</strong> Vuelve a correr, trabajar y realizar tus actividades con
+      tranquilidad.
     </p>
-    <div class="cta-row cta-row--center">
-      <CtaButton location="final" />
+    <div class="final__cta">
+      <CtaButton location="final" variant="gold" />
       <AvatarStack text="Únete a las +2,420 personas recuperadas" tone="dark" />
     </div>
   </div>
@@ -23,51 +22,62 @@ import { media } from '../data/site';
 
 <style>
   .final {
-    position: relative;
     overflow: hidden;
-    padding-block: clamp(96px, 13vw, 160px);
-    color: var(--white);
-    background: var(--ink);
     text-align: center;
+    background: #2d2d2d;
   }
 
-  .final__bg {
+  .final__glow {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: grayscale(0.4);
-  }
-
-  .final__overlay {
-    position: absolute;
-    inset: 0;
+    inset: -40%;
     background:
-      radial-gradient(60% 70% at 50% 50%, rgba(26, 26, 26, 0.72), rgba(26, 26, 26, 0.95)),
-      linear-gradient(180deg, rgba(26, 26, 26, 0.6), rgba(26, 26, 26, 0.9));
+      radial-gradient(30% 30% at 30% 40%, rgba(200, 162, 122, 0.18), transparent 70%),
+      radial-gradient(25% 25% at 70% 60%, rgba(154, 107, 67, 0.16), transparent 70%);
+    animation: spin 30s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
   }
 
   .final__inner {
     position: relative;
     display: grid;
     justify-items: center;
-    gap: 22px;
-    max-width: 900px;
+    gap: 20px;
+    max-width: 820px;
+  }
+
+  .final__inner .eyebrow {
+    min-width: min(500px, 100%);
+    justify-content: center;
   }
 
   .final__title {
-    font-size: clamp(38px, 6vw, 72px);
-    line-height: 1.05;
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 600;
+  }
+
+  .final .accent {
+    color: var(--brand-deep);
   }
 
   .final__text {
-    max-width: 560px;
-    font-size: clamp(17px, 1.8vw, 20px);
+    max-width: 500px;
+    font-size: 16px;
     color: var(--muted-on-dark);
   }
 
-  .final .cta-row {
-    margin-top: 16px;
+  .final__text strong {
+    color: var(--white);
+  }
+
+  .final__cta {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    margin-top: 10px;
   }
 </style>

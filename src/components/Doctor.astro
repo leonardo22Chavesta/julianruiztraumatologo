@@ -3,116 +3,86 @@ import CtaButton from './CtaButton.astro';
 import { media } from '../data/site';
 ---
 
-<section class="section section--soft doctor" id="doctor">
+<section class="section doctor" id="doctor">
   <div class="container doctor__grid">
-    <div class="doctor__media" data-reveal>
-      <div class="doctor__photo">
-        <img
-          src={media.doctorEllis}
-          alt="El Dr. Julián Ruiz junto al Dr. Henry B. Ellis en un congreso internacional de ortopedia"
-          width="483"
-          height="800"
-          loading="lazy"
-        />
-        <span class="doctor__tag">Dr. Julián Ruiz & Dr. Henry B. Ellis</span>
+    <div class="doctor__media" data-reveal="left">
+      <img
+        class="doctor__photo"
+        src={media.doctorEllis}
+        alt="El Dr. Julián Ruiz, traumatólogo en Lima, junto al Dr. Henry B. Ellis en un congreso internacional de ortopedia"
+        width="483"
+        height="800"
+        loading="lazy"
+      />
+      <img
+        class="doctor__cert"
+        src={media.otaCertificate}
+        alt="Certificado de miembro clínico internacional de la Orthopaedic Trauma Association"
+        width="500"
+        height="386"
+        loading="lazy"
+      />
+      <div class="doctor__goal">
+        <h3>Mi único objetivo:</h3>
+        <p>Que salgas con <strong>total claridad</strong> y un <strong>plan real</strong> para tu recuperación.</p>
       </div>
-      <figure class="doctor__cert">
-        <img
-          src={media.otaCertificate}
-          alt="Certificado de miembro clínico internacional de la Orthopaedic Trauma Association"
-          width="500"
-          height="386"
-          loading="lazy"
-        />
-      </figure>
     </div>
 
     <div class="doctor__copy">
       <span class="eyebrow" data-reveal>Dr. Julián Ruiz | Traumatólogo Internacional</span>
-      <h2 class="section-title" data-reveal style="--delay:60ms">
+      <h2 class="doctor__title" data-reveal style="--delay:60ms">
         La misión es recuperar <em class="accent">tu movilidad</em>
       </h2>
       <p class="doctor__text" data-reveal style="--delay:120ms">
-        <strong>Miembro</strong> y profesor de la <strong>Orthopedic Trauma Association de Estados Unidos.</strong>
-        Trabaja de cerca con referentes internacionales como el <strong>Dr. Henry B. Ellis,</strong> uno de los
-        especialistas en ortopedia más reconocidos del mundo, con un solo objetivo
+        Miembro <strong>y profesor de la Orthopedic Trauma Association de Estados Unidos.</strong> Trabaja de cerca con
+        referentes internacionales como el <strong>Dr. Henry B. Ellis,</strong> uno de los especialistas en ortopedia
+        más reconocidos del mundo, <span class="hl">con un solo objetivo</span>
       </p>
-
-      <blockquote class="doctor__quote" data-reveal style="--delay:180ms">
-        <span>Mi único objetivo:</span>
-        Que salgas con total claridad y un plan real para tu recuperación.
-      </blockquote>
-
-      <div data-reveal style="--delay:240ms">
-        <CtaButton location="doctor" />
-      </div>
     </div>
   </div>
 
+  <div class="cta-row cta-row--center" data-reveal>
+    <CtaButton location="doctor" variant="gold" />
+  </div>
 </section>
 
 <style>
   .doctor__grid {
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: clamp(48px, 8vw, 110px);
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 80px);
     align-items: center;
   }
 
+  /* Composición original: foto al centro, certificado abajo a la izquierda y objetivo abajo a la derecha */
   .doctor__media {
     position: relative;
-    padding: 0 12% 14% 0;
+    width: 100%;
+    max-width: 570px;
+    aspect-ratio: 570 / 555;
+    justify-self: end;
   }
 
   .doctor__photo {
-    position: relative;
-    isolation: isolate;
-  }
-
-  /* Bloque verde desplazado detrás de la foto (estilo referencia) */
-  .doctor__photo::before {
-    content: '';
     position: absolute;
-    inset: 16px 16px -16px -16px;
-    z-index: -1;
-    background: var(--brand-deep);
-  }
-
-  .doctor__photo img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
+    left: 18.5%;
+    top: 0;
+    width: 54.5%;
+    height: 72%;
     object-fit: cover;
     object-position: center 30%;
-  }
-
-  .doctor__tag {
-    position: absolute;
-    left: 16px;
-    top: 16px;
-    z-index: 1;
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    letter-spacing: 0.02em;
-    font-weight: 700;
-    color: var(--white);
-    background: rgba(26, 26, 26, 0.7);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
   }
 
   .doctor__cert {
     position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 58%;
-    margin: 0;
-    padding: 8px;
-    border-radius: var(--radius-sm);
-    background: var(--white);
+    left: 0;
+    top: 56%;
+    width: 50%;
+    height: auto;
     box-shadow: var(--shadow-lg);
-    z-index: 2;
-    transform: rotate(3deg);
+    transform: rotate(-2deg);
     transition: transform 0.6s var(--ease);
   }
 
@@ -120,19 +90,51 @@ import { media } from '../data/site';
     transform: rotate(0deg) scale(1.03);
   }
 
-  .doctor__cert img {
-    width: 100%;
-    border-radius: 4px;
+  .doctor__goal {
+    position: absolute;
+    left: 47%;
+    top: 72.5%;
+    width: 53%;
+    padding: 18px 20px 20px;
+    border-radius: var(--radius-lg);
+    color: var(--white);
+    background: linear-gradient(135deg, var(--ink), #3a2c20);
+    box-shadow: var(--shadow-lg);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .doctor__goal h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--brand-deep);
+  }
+
+  .doctor__goal p {
+    margin-top: 10px;
+    font-size: 15.5px;
+    line-height: 1.55;
   }
 
   .doctor__copy {
     display: grid;
-    gap: 26px;
+    gap: 18px;
     justify-items: start;
+    max-width: 520px;
+  }
+
+  .doctor__title {
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 600;
+    color: var(--ink);
   }
 
   .doctor__text {
-    font-size: clamp(17px, 1.6vw, 19px);
     color: var(--muted);
   }
 
@@ -140,42 +142,32 @@ import { media } from '../data/site';
     color: var(--ink);
   }
 
-  .doctor__quote {
-    margin: 0;
-    padding: 26px 30px;
-    border-left: 3px solid var(--brand);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    background: var(--white);
-    font-family: var(--font-display);
-    font-size: clamp(22px, 2.4vw, 28px);
-    line-height: 1.3;
-    color: var(--ink);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .doctor__quote span {
-    display: block;
-    margin-bottom: 8px;
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--brand);
-  }
-
+  /* Móvil: texto primero, luego la composición de imágenes */
   @media (max-width: 960px) {
     .doctor__grid {
       grid-template-columns: 1fr;
     }
     .doctor__media {
-      max-width: 520px;
+      order: 2;
+      justify-self: center;
+    }
+    .doctor__copy {
+      max-width: none;
     }
   }
 
-  @media (max-width: 560px) {
-    .doctor__quote {
-      padding: 22px;
+  @media (max-width: 767px) {
+    .doctor__goal {
+      left: 37%;
+      width: 63%;
+      padding: 12px 14px 14px;
+    }
+    .doctor__goal h3 {
+      font-size: 17px;
+    }
+    .doctor__goal p {
+      margin-top: 4px;
+      font-size: 14px;
     }
   }
 </style>

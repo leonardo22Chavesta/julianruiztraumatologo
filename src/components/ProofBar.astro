@@ -1,35 +1,32 @@
 ---
 import Stars from './Stars.astro';
-import { stats, featuredReview, media } from '../data/site';
+import { stats, featuredReview } from '../data/site';
 ---
 
 <section class="proof" aria-label="Resultados y opiniones">
-  <div class="container">
-    <div class="proof__card" data-reveal>
-      {
-        stats.map((s) => (
-          <div class="proof__stat">
-            <p class="proof__value">
-              <span>{s.prefix}</span>
-              <span data-count={s.value}>{s.value.toLocaleString('es-PE')}</span>
-            </p>
-            <p class="proof__label">{s.label}</p>
-          </div>
-        ))
-      }
-
-      <figure class="proof__review">
-        <div class="proof__review-top">
-          <Stars size={14} />
-          <img src={media.google} alt="Reseña en Google" width="20" height="20" />
+  <div class="proof__grid">
+    {
+      stats.map((s, i) => (
+        <div class:list={['proof__card', 'proof__stat', { 'proof__stat--dark': i === 1 }]} data-reveal="zoom" style={`--delay:${i * 110}ms`}>
+          <p class="proof__value">
+            <span>{s.prefix}</span>
+            <span data-count={s.value} data-from={s.from}>{s.value.toLocaleString('en-US')}</span>
+          </p>
+          <p class="proof__label">{s.label}</p>
         </div>
-        <blockquote>«{featuredReview.quote}»</blockquote>
-        <figcaption>
-          <img src={featuredReview.avatar} alt="" width="40" height="40" loading="lazy" />
+      ))
+    }
+
+    <figure class="proof__card proof__review" data-reveal="zoom" style="--delay:220ms">
+      <blockquote>«<strong>Excelente atención.</strong> {featuredReview.quote.replace('Excelente atención. ', '')}»</blockquote>
+      <figcaption>
+        <img src={featuredReview.avatar} alt="" width="60" height="60" loading="lazy" />
+        <span>
+          <Stars size={15} />
           {featuredReview.name}
-        </figcaption>
-      </figure>
-    </div>
+        </span>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
@@ -38,13 +35,14 @@ import { stats, featuredReview, media } from '../data/site';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const animate = (el: HTMLElement) => {
+    const from = Number(el.dataset.from ?? 0);
     const target = Number(el.dataset.count);
-    const duration = 1800;
+    const duration = 2200;
     const start = performance.now();
     const tick = (now: number) => {
       const p = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - p, 4);
-      el.textContent = Math.round(target * eased).toLocaleString('es-PE');
+      el.textContent = Math.round(from + (target - from) * eased).toLocaleString('en-US');
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -67,34 +65,53 @@ import { stats, featuredReview, media } from '../data/site';
 
 <style>
   .proof {
-    padding-block: clamp(56px, 7vw, 88px) 0;
+    padding: 8px 20px clamp(72px, 9vw, 150px);
+  }
+
+  .proof__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1400px;
+    margin-inline: auto;
   }
 
   .proof__card {
-    display: grid;
-    grid-template-columns: 1fr 1fr 2fr;
-    gap: 16px;
+    margin: 0;
+    padding: clamp(24px, 3vw, 40px) 20px;
+    border: 1px solid var(--ink);
+    border-radius: 14px;
+    background: var(--white);
+    transition:
+      transform 0.45s var(--ease),
+      box-shadow 0.45s var(--ease);
   }
 
-  .proof__stat,
-  .proof__review {
-    padding: clamp(24px, 3vw, 36px);
-    background: var(--soft);
+  .proof__card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
   }
 
   .proof__stat {
     display: grid;
     align-content: center;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .proof__stat--dark {
+    color: var(--white);
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--ink), #3a2c20);
   }
 
   .proof__value {
     display: flex;
     font-family: var(--font-display);
-    font-size: clamp(42px, 4.6vw, 60px);
-    font-weight: 500;
+    font-size: clamp(40px, 3.4vw, 46px);
+    font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--ink);
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
 
@@ -102,70 +119,78 @@ import { stats, featuredReview, media } from '../data/site';
     color: var(--brand);
   }
 
+  .proof__stat--dark .proof__value span:first-child {
+    color: var(--brand-deep);
+  }
+
   .proof__label {
-    margin-top: 12px;
-    font-size: 12.5px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--brand);
+    margin-top: 10px;
+    font-size: 17px;
   }
 
   .proof__review {
-    margin: 0;
-    border-left: 3px solid var(--brand);
-  }
-
-  .proof__review-top {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .proof__review-top img {
-    width: 20px;
-    height: 20px;
-    object-fit: contain;
+    display: grid;
+    gap: 22px;
+    padding: 18px 12px 20px;
   }
 
   .proof__review blockquote {
-    margin: 12px 0 16px;
-    font-size: 16.5px;
-    line-height: 1.6;
-    color: var(--text);
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  .proof__review blockquote strong {
+    color: var(--brand-dark);
   }
 
   .proof__review figcaption {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 14px;
-    font-weight: 700;
+    gap: 22px;
+    padding-left: 18px;
+    font-size: 15px;
+    font-weight: 600;
     color: var(--ink);
   }
 
-  .proof__review figcaption img {
-    width: 40px;
-    height: 40px;
+  .proof__review figcaption > img {
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     object-fit: cover;
   }
 
-  @media (max-width: 900px) {
-    .proof__card {
-      grid-template-columns: 1fr 1fr;
+  .proof__review figcaption span {
+    display: grid;
+    gap: 2px;
+  }
+
+  @media (max-width: 960px) {
+    .proof__grid {
+      grid-template-columns: 1fr;
+    }
+    .proof__stat {
+      padding-block: 18px;
     }
     .proof__review {
-      grid-column: 1 / -1;
+      padding: 18px 28px 22px;
+      text-align: center;
+    }
+    .proof__review figcaption {
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 0;
+    }
+    .proof__review figcaption span {
+      justify-items: center;
+      gap: 8px;
     }
   }
 
-  @media (max-width: 420px) {
-    .proof__value {
-      font-size: 38px;
-    }
-    .proof__label {
-      font-size: 11px;
+  @media (max-width: 767px) {
+    .proof {
+      padding-inline: 10px;
     }
   }
 </style>
