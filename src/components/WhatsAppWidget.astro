@@ -8,7 +8,7 @@ const waPath =
 <!-- Icono flotante de WhatsApp (escritorio y móvil): abre el chat con el mensaje ya escrito -->
 <div class="wa" data-wa>
   <a class="wa__bubble" href={site.whatsapp} target="_blank" rel="noopener" data-cta="widget-burbuja">
-    <img src={media.favicon} alt="" width="36" height="36" />
+    <img src={media.faviconSmall} alt="" width="36" height="36" loading="lazy" decoding="async" />
     <span>
       <strong>Dr. Julián Ruiz</strong>
       ¿Agendamos tu cita? Escríbenos 👋
@@ -25,10 +25,18 @@ const waPath =
 <script>
   const root = document.querySelector<HTMLElement>('[data-wa]');
   if (root) {
-    // La burbuja aparece a los pocos segundos y se puede cerrar
-    const timer = window.setTimeout(() => root.classList.add('has-bubble'), 3500);
+    // La burbuja solo aparece cuando el usuario ya bajó y dejó atrás el hero; se puede cerrar
+    const hero = document.getElementById('inicio');
+    const io = hero
+      ? new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting || root.classList.contains('is-dismissed')) return;
+          root.classList.add('has-bubble');
+          io?.disconnect();
+        })
+      : null;
+    if (hero) io?.observe(hero);
     root.querySelector('[data-wa-close]')?.addEventListener('click', () => {
-      window.clearTimeout(timer);
+      io?.disconnect();
       root.classList.remove('has-bubble');
       root.classList.add('is-dismissed');
     });

@@ -10,7 +10,7 @@ const { text, tone = 'light' } = Astro.props;
 
 <div class:list={['stack', `stack--${tone}`]}>
   <div class="stack__faces">
-    {media.avatars.map((src) => <img src={src} alt="" width="44" height="44" loading="lazy" />)}
+    {media.avatars.map((src) => <img src={src} alt="" width="44" height="44" loading="lazy" decoding="async" />)}
   </div>
   <p>{text}</p>
 </div>

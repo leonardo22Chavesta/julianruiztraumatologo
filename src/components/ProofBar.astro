@@ -20,7 +20,7 @@ import { stats, featuredReview } from '../data/site';
     <figure class="proof__card proof__review" data-reveal="zoom" style="--delay:220ms">
       <blockquote>«<strong>Excelente atención.</strong> {featuredReview.quote.replace('Excelente atención. ', '')}»</blockquote>
       <figcaption>
-        <img src={featuredReview.avatar} alt="" width="60" height="60" loading="lazy" />
+        <img src={featuredReview.avatar} alt="" width="60" height="60" loading="lazy" decoding="async" />
         <span>
           <Stars size={15} />
           {featuredReview.name}

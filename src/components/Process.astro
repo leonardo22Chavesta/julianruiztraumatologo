@@ -14,13 +14,19 @@ import { steps } from '../data/site';
     <ol class="steps">
       {
         steps.map((s, i) => (
-          <li class="step" data-reveal style={`--delay:${i * 120}ms`}>
+          <li class="step" data-reveal style={`--delay:${i * 140}ms;--progress:${((i + 1) / steps.length) * 100}%`}>
             <div class="step__media">
-              <img src={s.img} alt={s.alt} width="600" height="400" loading="lazy" />
+              <img src={s.img} alt={s.alt} width="600" height="400" loading="lazy" decoding="async" />
+              <span class="step__tag">
+                <b>{i + 1}</b>
+                Paso {i + 1} de {steps.length}
+              </span>
             </div>
-            <span class="step__num" aria-hidden="true">{i + 1}</span>
-            <h3>{s.title}</h3>
-            <p set:html={s.text} />
+            <div class="step__body">
+              <h3>{s.title}</h3>
+              <p set:html={s.text} />
+              <span class="step__bar" aria-hidden="true"><i /></span>
+            </div>
           </li>
         ))
       }
@@ -44,25 +50,52 @@ import { steps } from '../data/site';
   .steps {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
+    gap: 44px;
     max-width: 1100px;
     margin: 0 auto;
     padding: 0;
     list-style: none;
   }
 
+  /* Tarjeta de cada paso */
   .step {
-    display: grid;
-    gap: 16px;
-    align-content: start;
-    justify-items: start;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    transition:
+      transform 0.5s var(--ease),
+      box-shadow 0.5s var(--ease);
+  }
+
+  .step:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Conector con flecha hacia el siguiente paso */
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    /* A media altura de la foto (relación 340/226) */
+    top: clamp(75px, 7.8vw, 94px);
+    right: -40px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 18px no-repeat,
+      linear-gradient(135deg, var(--brand-2), var(--brand-dark));
+    box-shadow: 0 0 0 6px var(--soft);
   }
 
   .step__media {
-    width: 100%;
+    position: relative;
     overflow: hidden;
-    border-radius: 20px;
-    box-shadow: var(--shadow);
+    border-radius: 20px 20px 0 0;
   }
 
   .step__media img {
@@ -76,54 +109,50 @@ import { steps } from '../data/site';
     transform: scale(1.06);
   }
 
-  .step__num {
-    position: relative;
+  /* Etiqueta del paso sobre la foto */
+  .step__tag {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 14px 5px 5px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: rgba(26, 26, 26, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .step__tag b {
     display: grid;
     place-items: center;
-    width: 50px;
-    height: 50px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--on-brand);
+    font-size: 15px;
+    letter-spacing: 0;
     background: linear-gradient(135deg, var(--brand-2), var(--brand-dark));
   }
 
-  /* Anillo que late alrededor del número */
-  .step__num::after {
-    content: '';
-    position: absolute;
-    inset: -5px;
-    border: 2px solid var(--brand-2);
-    border-radius: 50%;
-    animation: ring 2.4s var(--ease) infinite;
-  }
-
-  .step:nth-child(2) .step__num::after {
-    animation-delay: 0.4s;
-  }
-
-  .step:nth-child(3) .step__num::after {
-    animation-delay: 0.8s;
-  }
-
-  @keyframes ring {
-    0% {
-      opacity: 0.9;
-      transform: scale(0.9);
-    }
-    100% {
-      opacity: 0;
-      transform: scale(1.35);
-    }
+  .step__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+    padding: 22px 24px 24px;
   }
 
   .step h3 {
     font-size: 19px;
     font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: 0.01em;
+    line-height: 1.35;
     color: var(--ink);
   }
 
@@ -137,6 +166,25 @@ import { steps } from '../data/site';
     color: var(--ink);
   }
 
+  /* Barra de progreso: se llena al aparecer la tarjeta */
+  .step__bar {
+    margin-top: auto;
+    padding-top: 14px;
+  }
+
+  .step__bar i {
+    display: block;
+    height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--brand-2), var(--brand-dark)) no-repeat 0 0 / 0% 100%, rgba(154, 107, 67, 0.12);
+    transition: background-size 1.2s var(--ease) 0.5s;
+  }
+
+  .step.is-visible .step__bar i,
+  :global(.no-js) .step__bar i {
+    background-size: var(--progress) 100%, auto;
+  }
+
   .process__cta {
     flex-direction: column;
     gap: 14px;
@@ -146,10 +194,15 @@ import { steps } from '../data/site';
     .steps {
       grid-template-columns: 1fr;
       max-width: 520px;
-      gap: 56px;
+      gap: 52px;
     }
-    .step__num {
-      justify-self: center;
+    /* En móvil el conector baja entre tarjetas */
+    .step:not(:last-child)::after {
+      top: auto;
+      right: auto;
+      left: calc(50% - 18px);
+      bottom: -44px;
+      transform: rotate(90deg);
     }
   }
 </style>

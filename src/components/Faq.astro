@@ -11,7 +11,7 @@ import { faqs } from '../data/site';
         faqs.map((f, i) => (
           <details class="faq__item" data-reveal style={`--delay:${i * 70}ms`}>
             <summary>
-              <h3>{f.q}</h3>
+              <h2>{f.q}</h2>
               <span class="faq__toggle" aria-hidden="true" />
             </summary>
             <div class="faq__answer">
@@ -83,7 +83,7 @@ import { faqs } from '../data/site';
     display: none;
   }
 
-  .faq__item h3 {
+  .faq__item h2 {
     font-family: var(--font-body);
     font-size: 17px;
     font-weight: 500;
@@ -92,7 +92,7 @@ import { faqs } from '../data/site';
     color: var(--ink);
   }
 
-  .faq__item[open] h3 {
+  .faq__item[open] h2 {
     font-weight: 700;
   }
 

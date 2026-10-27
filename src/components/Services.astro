@@ -14,7 +14,7 @@ import { services, specialties, media } from '../data/site';
       {
         services.map((s, i) => (
           <li class="service" data-reveal="zoom" style={`--delay:${i * 90}ms`}>
-            <img src={s.img} alt={s.alt} width="400" height="560" loading="lazy" />
+            <img src={s.img} alt={s.alt} width="400" height="560" loading="lazy" decoding="async" />
             <div class="service__text">
               <h3>{s.title}</h3>
               {s.sub && <p>{s.sub}</p>}
@@ -54,6 +54,7 @@ import { services, specialties, media } from '../data/site';
         width="600"
         height="449"
         loading="lazy"
+          decoding="async"
       />
     </div>
   </div>

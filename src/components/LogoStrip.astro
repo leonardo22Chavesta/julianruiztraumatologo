@@ -13,7 +13,7 @@ import { associations } from '../data/site';
       {
         [...associations, ...associations, ...associations, ...associations].map((a, i) => (
           <li aria-hidden={i >= associations.length ? 'true' : undefined}>
-            <img src={a.src} alt={i < associations.length ? a.alt : ''} width="250" height="150" loading="lazy" />
+            <img src={a.src} alt={i < associations.length ? a.alt : ''} width="250" height="150" loading="lazy" decoding="async" />
           </li>
         ))
       }

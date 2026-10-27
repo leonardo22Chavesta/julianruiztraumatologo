@@ -15,16 +15,16 @@ import { testimonials, media } from '../data/site';
         testimonials.map((t, i) => (
           <article class="card" data-reveal="zoom" style={`--delay:${i * 110}ms`}>
             <div class="card__photo">
-              <img src={t.photo} alt={t.photoAlt} width="400" height="300" loading="lazy" />
+              <img src={t.photo} alt={t.photoAlt} width="400" height="300" loading="lazy" decoding="async" />
             </div>
             <div class="card__body">
               <Stars size={15} />
               <h3>{t.title}</h3>
               <blockquote>«{t.quote}»</blockquote>
               <footer class="card__author">
-                <img class="card__avatar" src={t.avatar} alt="" width="55" height="55" loading="lazy" />
+                <img class="card__avatar" src={t.avatar} alt="" width="55" height="55" loading="lazy" decoding="async" />
                 <span>{t.name}</span>
-                <img class="card__google" src={media.google} alt="Reseña de Google" width="40" height="40" loading="lazy" />
+                <img class="card__google" src={media.google} alt="Reseña de Google" width="40" height="40" loading="lazy" decoding="async" />
               </footer>
             </div>
           </article>

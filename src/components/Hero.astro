@@ -266,7 +266,42 @@ import { media, heroChecks } from '../data/site';
     }
   }
 
+  /* Móvil: todo el bloque principal (hasta las reseñas y el botón) entra en la primera pantalla */
   @media (max-width: 767px) {
+    .hero {
+      padding-bottom: 48px;
+    }
+    .hero__video {
+      margin-bottom: 16px;
+    }
+    .hero__video video {
+      aspect-ratio: 2 / 1;
+    }
+    .hero__copy,
+    .hero__title {
+      gap: 12px;
+    }
+    .hero__eyebrow {
+      padding: 3px 12px;
+      font-size: 13px;
+    }
+    .hero__eyebrow img {
+      width: 22px;
+      height: 22px;
+    }
+    .hero__headline {
+      font-size: 27px;
+    }
+    .hero__headline strong {
+      display: inline;
+    }
+    .hero__lead {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .hero__rating {
+      gap: 10px;
+    }
     .hero__checks {
       flex-direction: column;
       width: 100%;

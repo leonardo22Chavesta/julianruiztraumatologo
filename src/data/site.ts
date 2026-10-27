@@ -23,18 +23,19 @@ export const site = {
 };
 
 export const media = {
-  logo: `${IMG}/Nuevo-Logo-Julian-Ruiz-Traumatologo.webp`,
+  logo: `${IMG}/logo-480.webp`,
   favicon: `${IMG}/cropped-cropped-favicon-julian-270x270.png`,
+  faviconSmall: `${IMG}/favicon-96.webp`,
   vsl: `${VIDEO}/05062-1.mp4`,
   vslPoster: `${IMG}/video-poster.webp`,
-  heroIcon: `${IMG}/asistencia-medica.webp`,
+  heroIcon: `${IMG}/asistencia-medica-64.webp`,
   doctorEllis: `${IMG}/Dr-Julian-Anicama-Traumatologo-Internacional.webp`,
   otaCertificate: `${IMG}/imgi_8_miembro-ota-864x667-1.webp`,
   surgery: `${IMG}/Airbrush-IMAGE-ENHANCER-1776346149418-1776346149418.webp`,
-  clinic: `${IMG}/unnamed-8-1.webp`,
+  clinic: `${IMG}/unnamed-8-1-640.webp`,
   handshake: `${IMG}/Diseno-sin-titulo-24.webp`,
-  google: `${IMG}/logo-google.webp`,
-  avatars: [`${IMG}/unnamed-8-2-1.webp`, `${IMG}/unnamed-9-1.webp`, `${IMG}/unnamed-10.png`],
+  google: `${IMG}/logo-google-96.webp`,
+  avatars: [`${IMG}/unnamed-8-2-1.webp`, `${IMG}/unnamed-9-1.webp`, `${IMG}/unnamed-10.webp`],
 };
 
 export const heroChecks = ['Cita al mismo día', 'Sin tiempo de espera', 'Disponible en emergencias.'];
@@ -74,7 +75,7 @@ export const testimonials = [
       'Viajamos a Perú y mi mamá se accidentó. Un tobillo fracturado. Encontramos al Ortopedista Ruiz y nos atendió como familia. Explicó todo con calma. En momentos difíciles, encontrar a alguien así no tiene precio. ¡1000/10 recomendado!',
     name: 'Jasmine Escobedo',
     avatar: `${IMG}/unnamed-2.webp`,
-    photo: `${IMG}/Diseno-sin-titulo-11.png`,
+    photo: `${IMG}/Diseno-sin-titulo-11.webp`,
     photoAlt: 'El Dr. Julián Ruiz junto a su paciente tras la cirugía de tobillo',
   },
   {

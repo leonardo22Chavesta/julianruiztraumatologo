@@ -2,6 +2,9 @@
 import '../styles/global.css';
 import { site, media, faqs } from '../data/site';
 
+const fontsHref =
+  'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap';
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -55,14 +58,20 @@ const schema = {
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Imagen inicial del video (lo primero que se ve) -->
+    <link rel="preload" as="image" href={media.vslPoster} fetchpriority="high" />
+    <!-- Fuentes sin bloquear el render -->
+    <link rel="preload" as="style" href={fontsHref} />
+    <link rel="stylesheet" href={fontsHref} media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
 
     <script is:inline define:vars={{ gtmId: site.gtmId }}>
       document.documentElement.classList.remove('no-js');
-      (function (w, d, s, l, i) {
+      // GTM se carga cuando la página ya terminó de cargar, para no competir con el contenido
+      window.dataLayer = window.dataLayer || [];
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          (function (w, d, s, l, i) {
         w[l] = w[l] || [];
         w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
         var f = d.getElementsByTagName(s)[0],
@@ -71,7 +80,9 @@ const schema = {
         j.async = true;
         j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
         f.parentNode.insertBefore(j, f);
-      })(window, document, 'script', 'dataLayer', gtmId);
+          })(window, document, 'script', 'dataLayer', gtmId);
+        }, 1500);
+      });
     </script>
 
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
