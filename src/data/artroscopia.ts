@@ -11,8 +11,10 @@ export const page = {
 };
 
 export const hero = {
-  image: `${ART}/unnamed-9-2.webp`,
-  imageAlt: 'El Dr. Julián Ruiz, cirujano ortopédico especialista en artroscopia en Lima, en su consultorio',
+  image: `${IMG}/Diseno-sin-titulo-19.webp`,
+  imageAlt: 'El Dr. Julián Ruiz, cirujano ortopédico especialista en artroscopia en Lima, examinando la rodilla de un paciente',
+  imageWidth: 600,
+  imageHeight: 400,
   spot: `${ART}/logo-spot.webp`,
 };
 

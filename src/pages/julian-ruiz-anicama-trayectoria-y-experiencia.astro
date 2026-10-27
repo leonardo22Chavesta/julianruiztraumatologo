@@ -9,19 +9,18 @@ import Feature from '../components/Feature.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppWidget from '../components/WhatsAppWidget.astro';
 import { media } from '../data/site';
-import { hero } from '../data/artroscopia';
-import { page, cvPdf, profile } from '../data/trayectoria';
+import { page, cvPdf, profile, portrait } from '../data/trayectoria';
 ---
 
-<Layout title={page.title} description={page.description} path={page.path} faqs={[]} ogImage={hero.image}>
-  <link slot="head" rel="preload" as="image" href={hero.image} fetchpriority="high" />
+<Layout title={page.title} description={page.description} path={page.path} faqs={[]} ogImage={portrait}>
+  <link slot="head" rel="preload" as="image" href={portrait} fetchpriority="high" />
 
   <!-- Como en la web original, esta página no lleva botón en el header ni cierre oscuro -->
   <Header cta={false} />
   <main>
     <Hero
       image={{
-        src: hero.image,
+        src: portrait,
         alt: 'Dr. Julián Ruiz Anicama, cirujano ortopedista y traumatólogo en Lima',
         width: 816,
         height: 1020,

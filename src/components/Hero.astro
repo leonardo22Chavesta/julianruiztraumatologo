@@ -38,7 +38,11 @@ const hasBadge = Astro.slots.has('badge');
   <div class="container hero__grid">
     {
       image && (
-        <div class="hero__photo" data-reveal="right" style="--delay:120ms">
+        <div
+          class:list={['hero__photo', { 'hero__photo--wide': image.width > image.height }]}
+          data-reveal="right"
+          style={`--delay:120ms;--ratio:${image.width} / ${image.height}`}
+        >
           <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchpriority="high" />
         </div>
       )
@@ -176,10 +180,16 @@ const hasBadge = Astro.slots.has('badge');
 
   .hero__photo img {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: var(--ratio);
     object-fit: cover;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
+  }
+
+  /* Foto horizontal: ocupa más ancho de la columna */
+  .hero__photo--wide {
+    width: min(600px, 100%);
+    justify-self: end;
   }
 
   .hero__copy {

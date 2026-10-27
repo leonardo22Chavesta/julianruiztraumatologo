@@ -7,6 +7,8 @@ export const page = {
   path: '/julian-ruiz-anicama-trayectoria-y-experiencia/',
 };
 
+export const portrait = '/images/julianruiztraumatologo/artroscopia/unnamed-9-2.webp';
+
 export const cvPdf = '/docs/CV-Julian-Ruiz-Anicama.pdf';
 
 export const profile = [
