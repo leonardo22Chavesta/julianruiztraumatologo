@@ -6,3 +6,4 @@ export default defineConfig({
   // CSS en línea: evita una petición que bloquea el primer pintado
   build: { inlineStylesheets: 'always' },
 });
+
